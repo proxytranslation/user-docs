@@ -50,7 +50,7 @@ You can mark a resource as translatable manually on the *Resources* screen (seco
 
 All collected resources are listed in *Pages list > Resources*. All "pages" and files that are not of the `text/html` content type will be collected under these tabs.
 
-It's important to note that collected images will also land here, you can read about how to replace them with localized versions [here](./../cookbook/resourcetranslation.html).
+It's important to note that collected images will also land here; you can read about how to replace them with localized versions [here](./../cookbook/resourcetranslation.html).
 
 What sets resources apart from pages is that by default, they have no associated *source entries* or translations. Marking a resource as translatable means declaring that it does have translatable text that can be stored as source entries (and accessed via the Workbench).
 
@@ -92,18 +92,18 @@ You can add as many prefix rules here as you like.
 
 ## Annotating JS/JSON
 
-Picking up JSON/JS/XML content *wholesale* would be both costly and unwieldy. When you have successfully identified the source of content and earmarked it for translation, the last major task is to annotate those parts of it that really want to translate. **JS/JSON paths** and **Xpaths** can be used for this purpose.
+Picking up JSON/JS/XML content *wholesale* would be both costly and unwieldy. When you have successfully identified the source of content and earmarked it for translation, the last major task is to annotate those parts of it that you really want to translate. **JS/JSON paths** and **XPaths** can be used for this purpose.
 
 ### JS/JSON paths
 
-Go to JSON/JS/XML processing on the Dashboard 2.0, and select the JSON path tester tab. This tool can be used to mark specific string in JavaScript or in JSON as translatable. You can more about it [here](../../dashboard2/settings/jptt.html)
+Go to JSON/JS/XML processing on the Dashboard 2.0, and select the JSON path tester tab. This tool can be used to mark specific strings in JavaScript or in JSON as translatable. You can read more about it [here](../dashboard2/settings/jptt.html).
 
-### Xpaths
+### XPaths
 
-Xpaths for XML AJAX responses in a similar way as JS/JSON paths do for their respective content types. For example, `/ajax-response/component[1]/text() html`
+XPaths work for XML AJAX responses in a similar way as JS/JSON paths do for their respective content types. For example, `/ajax-response/component[1]/text() html`
 assumes that the first `<component>` node contains translatable HTML markup.
 
-Due to space constraints, we decline to reproduce a full Xpath tutorial in this documentation, and direct the reader's attention to the many tutorial resources available online. The W3Schools [summary of Xpath syntax](https://www.w3schools.com/xml/xpath_syntax.asp) serves as a good starting point.
+Due to space constraints, we decline to reproduce a full XPath tutorial in this documentation, and direct the reader's attention to the many tutorial resources available online. The W3Schools [summary of XPath syntax](https://www.w3schools.com/xml/xpath_syntax.asp) serves as a good starting point.
 
 ### Limitations
 
@@ -117,6 +117,6 @@ Note the influence of **TM Freeze** on this approach: you need to disable it tem
 
 #### String Concatenation & Computed Values
 
-JS translation cannot be used with values such as `var string = "You have " + getCartItems().length + " items in your basked"`). In these cases, you either have to forego translation or change the content so that no *computed expression* is present among the concatenated elements.
+JS translation cannot be used with values such as `var string = "You have " + getCartItems().length + " items in your basket"`. In these cases, you either have to forego translation or change the content so that no *computed expression* is present among the concatenated elements.
 
-This implies that those instances of string concatenation where *no* token of the expression is computable are supported. This is indeed so, and provided that the appropriate tweak is enabled in [Advanced settings](../settings/advancedsettings.html#tweaks), the proxy can perform string concatenation *upfront* and handle the resulting string as a whole.
+This implies that those instances of string concatenation where *no* token of the expression is computable are supported. This is indeed so, and provided that the appropriate tweak is enabled in [Advanced settings](../dashboard2/settings/advancedsettings.html#tweaks), the proxy can perform string concatenation *upfront* and handle the resulting string as a whole.

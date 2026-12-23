@@ -1,4 +1,4 @@
-# Seach & Replace
+# Search & Replace
 
 ## Tutorial 1: Fix Spelling (String Replacement)
 
@@ -17,7 +17,7 @@ Doughnut miss it!
 
 and so on. Replace all instances of the word `donut` with the `doughnut` variant by following the steps below.
 
-1. Click on the Search & Replace icon
+1. Click on the Search & Replace icon.
 
 ![Search & Replace](/img/workbench/search_and_replace_icon.png)
 
@@ -27,15 +27,15 @@ and so on. Replace all instances of the word `donut` with the `doughnut` variant
 
 4. Enter the replacement, `doughnut`, in the `Replace in target` field.
 
-That's all there is to setting things up, the rest is about making sure your changes will not cause any problems.
+That's all there is to setting things up; the rest is about making sure your changes will not cause any problems.
 
 ![Settings Before Preview](/img/workbench/search_and_replace_settings.png)
 
 5. Click on **Preview!** to see your changes applied to a subset of segments.
 
-6. If contents of the Preview area look good, uncheck the Preview checkbox. 
+6. If the contents of the Preview area look good, uncheck the Preview checkbox. 
 
-7. (_Optionally_)do a Test run by clicking on "Go!" 
+7. (_Optionally_) do a Test run by clicking on "Go!". 
 
 8. Uncheck the `Test run` checkbox and click on "Go!" to really apply the replacement.
 

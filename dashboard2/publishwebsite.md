@@ -22,7 +22,7 @@ This screen opens by default after clicking on a _Target locale_ in your list. D
 
 - *Serving mode*: Subdomain or subdirectory.
 
-- *Override HTML lang attribute*: Every HTML page has an attribute that specifies the language of the document. By default, this is set to the locale code (like `en-GB`). It's advised by the [W3](https://www.w3.org/International/articles/language-tags/) to "keep the tag as short as possible. Avoid region, script or other subtags except where they add useful distinguishing information". To follow this advice, you can override the default using this field.
+- *Override HTML lang attribute*: Every HTML page has an attribute that specifies the language of the document. By default, this is set to the locale code (like `en-GB`). It's advised by the [W3C](https://www.w3.org/International/articles/language-tags/) to "keep the tag as short as possible. Avoid region, script or other subtags except where they add useful distinguishing information". To follow this advice, you can override the default using this field.
  
 There are 3 tabs – ACCESS CONTROL, PUBLISH WIZARD, and SETTINGS – full of additional settings available as well:
 
@@ -37,7 +37,7 @@ Under this menu, you will be able to publish your website either in Serving doma
 #### STEP 1 - Serving domain
 
 As a first step, you need to provide the domain name on which the translated website is to be published.
-The proxy will only publish a project on one domain name at a time, that is, a project with the same target language will not be available on naked domain (`example.com`) and subdomain (`www.example.com`) at the same time. Additionally, each domain can only host one language of a single project at a time, meaning if you have several variants of a language, each will require its own domain (e.g.: enus.example.com, enca.example.com and enuk.example.com) to serve them respectively. You need to set up server-side redirection to the “main” domain (best practice prefers the `HTTP301 MOVED PERMANENTLY` status code with the `Location` header).
+The proxy will only publish a project on one domain name at a time, that is, a project with the same target language will not be available on the naked domain (`example.com`) and the subdomain (`www.example.com`) at the same time. Additionally, each domain can only host one language of a single project at a time, meaning if you have several variants of a language, each will require its own domain (e.g.: enus.example.com, enca.example.com and enuk.example.com) to serve them respectively. You need to set up server-side redirection to the “main” domain (best practice prefers the `HTTP301 MOVED PERMANENTLY` status code with the `Location` header).
 
 #### STEP 2 - Path
 
@@ -49,11 +49,11 @@ In this second step you need to add the path prefix(es) in which you plan to pub
 
 The alternative to subdomain-based publishing is to retain your own domain and publish the site as a subdirectory. I.e. the translated pages will appear under separate paths under the same domain as the one the project was created for (the original domain).
 
-Due to the way the proxy works, this requires a reverse proxy configuration to be placed in front of the web server. A variety of load balancer/reverse proxy solutions are available on the market, with **nginx**, **CloudFlare** and **AWS CloudFront** being three of the most well-known solutions. See the vendor documentation for the details of setting up a reverse proxy (do note that nowadays, reverse proxies are monumentally powerful network solutions, and discussion of all their features is beyond the scope of this introductory description).
+Due to the way the proxy works, this requires a reverse proxy configuration to be placed in front of the web server. A variety of load balancer/reverse proxy solutions are available on the market, with **nginx**, **Cloudflare** and **AWS CloudFront** being three of the most well-known solutions. See the vendor documentation for the details of setting up a reverse proxy (do note that nowadays, reverse proxies are monumentally powerful network solutions, and discussion of all their features is beyond the scope of this introductory description).
 
-##### Javascript publishing (former Client-side translation)
+##### JavaScript publishing (former Client-side translation)
 
-In case of Subdirectory publishing, you are directed to Step 4 CDN / REVERSE PROXY and then to STEP 5 SUMMARY. 
+In the case of Subdirectory publishing, you are directed to Step 4 CDN / REVERSE PROXY and then to STEP 5 SUMMARY. 
 
 ##### Custom domain (via CNAME/TXT DNS records)
 
@@ -70,19 +70,19 @@ There are four CNAME settings that are required on your domain to enable publish
 
 **CNAME 1** Allows mapping of the subdomain in Google AppEngine, enabling us to alter the datastream and translate the site. This row is computed from the serving domain entered in the first step called _Serving domain_, and needs to be added once per serving domain.
 
-**CNAME 2** Allows mapping of the naked domain in Google AppEngine enabling us to alter the datastream and translate the site. Either this or the previous record is required. We recommend adding both.
+**CNAME 2** Allows mapping of the naked domain in Google AppEngine, enabling us to alter the datastream and translate the site. Either this or the previous record is required. We recommend adding both.
 
 **CNAME 3** The third line determines where the currently selected target language will be published. This defaults to the language code, but you are not obligated to keep it that way. This has to be entered separately for every target language you publish.
 
-**CNAME 4** The fourth line verifies ownership of the original domain. This is computed from the user’s ID who is currently looking at the publishing page (i.e. different users will see different values, so one person should communicate this to the client and hit the **Verify** button), and needs to be added only once per serving domain as well. You can set the subdomain and domain where the translated site will appear.
+**CNAME 4** The fourth line verifies ownership of the original domain. This is computed from the ID of the user who is currently looking at the publishing page (i.e. different users will see different values, so one person should communicate this to the client and hit the **Verify** button), and needs to be added only once per serving domain as well. You can set the subdomain and domain where the translated site will appear.
 
 These may appear in a different order. 
 
-After all the settings have been entered into the DNS records, there is short time while the changes propagate and are replicated across the world. This can vary wildly with the DNS and hosting providers, taking anywhere between one and twenty-four hours. It is recommended to wait out the twenty-four hours, as you will not be able to click on the Next button until all checks are passed.
+After all the settings have been entered into the DNS records, there is a short time while the changes propagate and are replicated across the world. This can vary wildly with the DNS and hosting providers, taking anywhere between one and twenty-four hours. It is recommended to wait out the twenty-four hours, as you will not be able to click on the Next button until all checks are passed.
 
 ##### HTTPS & SSL certificates
 
-Additionally, if the original site was HTTPS, or the translated sites will be served over a secure channel, an appropriate certificate and its associated key will also be needed. Ideally a wildcard certificate (one certificate for all subdomain), but Extended Validation certificates can also be used, although they require more setup work.
+Additionally, if the original site was HTTPS, or the translated sites will be served over a secure channel, an appropriate certificate and its associated key will also be needed. Ideally, this is a wildcard certificate (one certificate for all subdomains), but Extended Validation certificates can also be used, although they require more setup work.
 
 Our support team can also provide you with the *Certificate Signing Requests* necessary for the generation of these certificates - this will also have the added benefit of not having to send the private keys over the wider web for recording in AppEngine.
 
@@ -94,11 +94,11 @@ See the pertaining section of the documentation [here](../cookbook/ssl_certifica
 
 We tried to provide you with the absolute minimum example configurations required to achieve a workable reverse proxy using five popular web server/CDN systems. See the integration guide for them below:
 
-- [nginx](/dashboard2/publishwebsite/integration-guide/nginx.md)
+- [nginx](publishwebsite/integration-guide/nginx.html)
 - Microsoft IIS
 - Apache HTTPD
-- [AWS CouldFront](/dashboard2/publishwebsite/integration-guide/cloudfront.md)
-- [CloudFlare Workers](/dashboard2/publishwebsite/integration-guide/cloudflare.md)
+- [AWS CloudFront](publishwebsite/integration-guide/cloudfront.html)
+- [Cloudflare Workers](publishwebsite/integration-guide/cloudflare.html)
 
 ![CDN / Reverse proxy options](/img/dashboard2/subdirectory.png)
 
@@ -114,7 +114,7 @@ Suppose that we know the following about a translation project about to be publi
 
 1. The origin server domain is `www.example.com`.
 2. Source language is English.
-3. Translation exists for German
+3. Translation exists for German.
 4. German serving domain: `de-de-gereblye.app.proxytranslation.com`
 
 ![Reverse proxy setup](/img/dot-graphs/reverse-proxy.png)
@@ -125,9 +125,9 @@ In our example scenario, the reverse proxy has to make one decision: is the user
 
 ###### Translation proxy
 
-From our perspective, the most interesting case is when a user from Germany requests `www.example.com/de/about`, the reverse proxy decides that the target language should be served via Translation proxy. It relays the request to the Google Cloud, where it is resolved to what we call the **temporary serving domain**, defined as `de-de-gereblye.app.proxytranslation.com`. In the serving subdomain mode, this domain is hidden from the user by the DNS settings added. In subdirectory publishing, the reverse proxy hides the temporary domain.
+From our perspective, the most interesting case is when a user from Germany requests `www.example.com/de/about`, and the reverse proxy decides that the target language should be served via Translation proxy. It relays the request to Google Cloud, where it is resolved to what we call the **temporary serving domain**, defined as `de-de-gereblye.app.proxytranslation.com`. In the serving subdomain mode, this domain is hidden from the user by the DNS settings added. In subdirectory publishing, the reverse proxy hides the temporary domain.
 
-You can see that `de-de-gereblye.app.proxytranslation.com` will -- same as with subdomain publishing -- relay the request and all necessary request headers to the origin server, which will respond accordingly with source language content that the Proxy then processes on the way back and sends long to the client in a translated form.
+You can see that `de-de-gereblye.app.proxytranslation.com` will -- same as with subdomain publishing -- relay the request and all necessary request headers to the origin server, which will respond accordingly with source language content that the Proxy then processes on the way back and sends along to the client in a translated form.
 
 Setting aside the exact details of that cloud translation pipeline, that's about it.
 
@@ -141,7 +141,7 @@ In this case, there is no more proxy mediation (that is, no Translation Proxy) b
 
 Note that on the origin server, the `/en` prefix does not exist as part of the directory structure - it is a virtual prefix used by the reverse proxy to dispatch to different domains based on the target language.
 
-If the origin server is capable of providing content in more than one target languages, the reverse proxy should presumably do the same thing for each of those target languages. If a request for `www.example.com/de/about` can be fulfilled by the origin server alone, the reverse proxy will relay that request straight to the origin server (where it is assumed that the server backend will make the decision based on the HTTP request headers received).
+If the origin server is capable of providing content in more than one target language, the reverse proxy should presumably do the same thing for each of those target languages. If a request for `www.example.com/de/about` can be fulfilled by the origin server alone, the reverse proxy will relay that request straight to the origin server (where it is assumed that the server backend will make the decision based on the HTTP request headers received).
 
 #### STEP 4 - Summary
 
@@ -153,7 +153,7 @@ If the publishing is successful, then the serving domain name will appear in the
 
 There are two different options for disabling the translation, and based on the selected publishing mode, you can choose either **Deactivate** or **Delete**.
 
-- **Deactivate [Selected publishing mode: Serving domain]:** In this case, the related entities from our database will be removed, and it would make an error page appear when the translations are requested, which means that the publishing is disabled by our side. When you select this option, the serving domain name will be visible under the column called _Verified domain._
+- **Deactivate [Selected publishing mode: Serving domain]:** In this case, the related entities from our database will be removed, and it will make an error page appear when the translations are requested, which means that the publishing is disabled on our side. When you select this option, the serving domain name will be visible under the column called _Verified domain._
 Alternatively, if you or your client removes the DNS records relating to the projects (especially the ghs.domainverify.net or ghs.googlehosted.com records), the requests will no longer reach the proxy, and translations will cease to be served.
 
 - **Delete [Selected publishing mode: Subdirectory publishing]:** Removing the target locale will disable the translated website and make all the translated segments disappear. However, translations are retained in case of deleted languages as well, which means that the language can be re-added and the translations will be immediately available.
@@ -171,26 +171,26 @@ If your publishing mode is subdirectory publishing, then this value will change 
 
 _Translated path prefix (removed from original path, added to translated)_ `/en/`
 
-Removed from original path means that the original / remote server will never receive this path prefix, it will be visible only in the client translated URL, as you can see below:
+Removed from original path means that the original / remote server will never receive this path prefix; it will be visible only in the client translated URL, as you can see below:
 
 ![Translated path prefix manipulation](/img/dashboard2/translated_path_prefix.jpg)
 
-However, be aware that the directory depth number will increase according to the number of path prefix you describe in this field:
+However, be aware that the directory depth number will increase according to the number of path prefixes you describe in this field:
 
 ![Translated path prefix manipulation with more than one directory](/img/dashboard2/translated_path_prefix2.jpg)
 
 _Original path prefix (added to original path, removed from translated)_ `/en/`
 
-Using together Translated and Original path prefix options, they can be used to swap the root element of the link:
+Used together, the Translated and Original path prefix options can be used to swap the root element of the link:
 
 ![Swapping the root element](/img/dashboard2/original_path_prefix.jpg)
 
 #### Path segment translation
 
-With this option, you will be able to add paths segments (words between two forward slashes) here to translate them. You are limited to 50 entries at any time, but these will be translated _wherever_ they occur, for example:
+With this option, you will be able to add path segments (words between two forward slashes) here to translate them. You are limited to 50 entries at any time, but these will be translated _wherever_ they occur, for example:
 
 ```
 www.example.com/example --> www.example.com/translation
 
-www.example.com/notexample/nottranlated/example/text --> www.example.com/notexample/nottranlated/translation/text
+www.example.com/notexample/nottranslated/example/text --> www.example.com/notexample/nottranslated/translation/text
 ```

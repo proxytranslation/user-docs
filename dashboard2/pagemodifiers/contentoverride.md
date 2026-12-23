@@ -4,7 +4,7 @@ The proxy relies on the original site for substance: both translatable content a
 
 PCOs, as they are usually abbreviated, are an exception to this rule. They are “virtual” pages that are either created completely from scratch (and thus may not even have a counterpart on the original) or they override URLs that are accessible on the original server with wholly custom content over the proxy.
 
-If a visitor requests an URL over the proxy that has an associated PCO, then the corresponding request is not sent to the origin (even if the URL is made unique by query parameters) and the PCO is served instead. A PCO, in a similar fashion to responses from the original site, will go through the translation pipeline. This bears repetition: **the contents of a PCO can be extracted and translated**.
+If a visitor requests a URL over the proxy that has an associated PCO, then the corresponding request is not sent to the origin (even if the URL is made unique by query parameters) and the PCO is served instead. A PCO, in a similar fashion to responses from the original site, will go through the translation pipeline. This bears repetition: **the contents of a PCO can be extracted and translated**.
 
 ## Headers
 
@@ -18,7 +18,7 @@ Syntax highlighting is automatically activated for a subset of content types aft
 
 ### Cache Control & Pragma
 
-Loading overrides over the proxy also [count as page requests](../cookbook/pageviewsandcaching.html), so it is recommended that you add an optimized `max-age` value to each PCO and make them publicly cacheable. Placeholders in each field indicate reasonable defaults. At the same time, you'll want to set `max-age` to a smaller value *during testing*, in order to avoid having incomplete or work-in-progress PCOs cached for a long time over the network.
+Loading overrides over the proxy also [counts as page requests](../../cookbook/pageviewsandcaching.html), so it is recommended that you add an optimized `max-age` value to each PCO and make them publicly cacheable. Placeholders in each field indicate reasonable defaults. At the same time, you'll want to set `max-age` to a smaller value *during testing*, in order to avoid having incomplete or work-in-progress PCOs cached for a long time over the network.
 
 ### Response Codes & Location
 
@@ -26,11 +26,11 @@ The 300-family of status codes requires the Location header to be defined as wel
 
 ## Search result pages
 
-The fact that URLs associated with a PCO are never requested from the origin server can be beneficial when [implementing site search](../cookbook/sitesearch.html). If a distinct result page is used to display results, an empty version of that original can be copied verbatim into a PCO. This is particularly useful in cases where site search load is considerable over the proxy and the origin server would benefit from not having to handle search requests that it is not equipped to answer.
+The fact that URLs associated with a PCO are never requested from the origin server can be beneficial when [implementing site search](../../cookbook/sitesearch.html). If a distinct result page is used to display results, an empty version of that original can be copied verbatim into a PCO. This is particularly useful in cases where site search load is considerable over the proxy and the origin server would benefit from not having to handle search requests that it is not equipped to answer.
 
 ## Scripts/Libraries
 
-The PCO feature lets you add JS libraries or CSS stylesheets over the proxy as PCO with the appropriate Content-Type. A script declared in this fashion can be included in the `<head>` tag by going to Page modifiers > Javascript editor and **adding a reference to the PCO URL** at the top.
+The PCO feature lets you add JS libraries or CSS stylesheets over the proxy as PCOs with the appropriate Content-Type. A script declared in this fashion can be included in the `<head>` tag by going to Page modifiers > Javascript editor and **adding a reference to the PCO URL** at the top.
 
 This approach is not recommended for jQuery or similar standard libraries. Inclusion of a script accessible via CDNs should be done using those external URLs, if not for any other reason, then because such external domain requests do not cost money over the proxy.
 

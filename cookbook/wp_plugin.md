@@ -60,7 +60,7 @@ Step by step:
    - The WordPress admin bar is wrapped in `<div translate="no">`.  
    - The login page is wrapped the same way, unless *Translate login page* is enabled.  
 5. **No language prefix.** The request is served by WordPress as usual.  
-6. **Bots (JS mode with a prerender.io token).** Requests whose User-Agent matches a known crawler (Googlebot, Bingbot, social preview bots, etc.), are fetched from `service.prerender.io`. Static assets are excluded. When prerender.io renders the page, the plugin serves it the original page with the translation script, so the result is the fully translated, JavaScript-rendered HTML.  
+6. **Bots (JS mode with a prerender.io token).** Requests whose User-Agent matches a known crawler (Googlebot, Bingbot, social preview bots, etc.) are fetched from `service.prerender.io`. Static assets are excluded. When prerender.io renders the page, the plugin serves it the original page with the translation script, so the result is the fully translated, JavaScript-rendered HTML.  
 7. **Everything else.** The request is forwarded to Easyling:  
      
    - Method: POST, PUT and DELETE are forwarded with their bodies, so forms on translated pages keep working. For GET, the plugin does not forward a request body and removes body-related headers.   
@@ -186,4 +186,4 @@ Custom selector: link to `/{prefix}{same path}`, e.g. `/es/about/`. If path tran
 
 **Is any setup needed beyond the project code?** Yes. Set the language paths and publish the languages in Easyling, select the matching location and publishing mode in the plugin, add a language selector, and run Test connection.
 
-**Is the plugin maintained?** Yes. It's in production, we actively fix any issues reported.
+**Is the plugin maintained?** Yes. It's in production, and we actively fix any issues reported.

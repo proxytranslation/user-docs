@@ -2,9 +2,9 @@
 
 ![Crawl statistics](/img/dashboard2/crawl_statistics.png)
 
-To understand the way statistics work in the proxy, we have to start with the most important fact: in our application, the largest unit of measurement is a block, which is usually represented by a `<p>` or a `<div>`. Blocks break down to segments, segments to words, words to letters. Since the translation proxy deals exclusively with content in webpages, HTML tags also play an important part in weighing the repetitions.
+To understand the way statistics work in the proxy, we have to start with the most important fact: in our application, the largest unit of measurement is a block, which is usually represented by a `<p>` or a `<div>`. Blocks break down into segments, segments into words, words into letters. Since the translation proxy deals exclusively with content in webpages, HTML tags also play an important part in weighing the repetitions.
 
-It is also important to note that the statistics in the translation proxy are different degrees of repetitions. During a crawl, the website's content is "repetitioned" against itself, simulating a translation process not unlike the Homogeneity feature in MemoQ.
+It is also important to note that the statistics in the translation proxy are different degrees of repetitions. During a crawl, the website's content is "repetitioned" against itself, simulating a translation process not unlike the Homogeneity feature in memoQ.
 
 ## Repetitions
 
@@ -12,19 +12,19 @@ Below is a breakdown of the various repetition percentages in the Statistics.
 
 **102% - Strong contextual repetitions**: These are block repetitions. Every segment in the block is a 101% repetition, and all the tags are identical. We do not charge for these repetitions and they are propagated automatically within the project.
 
-**101% - Contextual repetitions**: These repetitions are comparable to the 101% repetitions in MemoQ, or Context Matches in SDL Trados Studio. Both tags in the segment, and contexts (segments immediately before and after) repeat.
+**101% - Contextual repetitions**: These repetitions are comparable to the 101% repetitions in memoQ, or Context Matches in SDL Trados Studio. Both tags in the segment, and contexts (segments immediately before and after) repeat.
 
-**100% - Regular repetitions**: This one is straightforward, and comparable to the Repetitions count in MemoQ or Trados. The segment is repeated exactly, including all tags.
+**100% - Regular repetitions**: This one is straightforward, and comparable to the Repetitions count in memoQ or Trados. The segment is repeated exactly, including all tags.
 
-**99% - Strong fuzzy repetitions**: In this case, a repetition is found after few transformations on the segment before comparing: tags from the ends are stripped out, words lowercased, numbers ignored.
+**99% - Strong fuzzy repetitions**: In this case, a repetition is found after a few transformations on the segment before comparing: tags from the ends are stripped out, words lowercased, numbers ignored.
 
-**98% - Weak fuzzy repetitions**: Here, all tags are stripped out, not just the ones in the end; words lowercased, numbers ignored.
+**98% - Weak fuzzy repetitions**: Here, all tags are stripped out, not just the ones at the end; words lowercased, numbers ignored.
 
 ## 102% repetitions
 
 102% repetitions warrant special mention. The proxy deals with *HTML block entries*, and has a very "overarching" view of them, since it strives to ensure that the same entry is never translated twice, regardless of which page it shows up on.
 
-Consider a **navigation bar** of a website. During a Discovery, the proxy will come across the navbar *for the first time* on the landing page. It will aggregate the word count of the block elements in the navigation bar as **unique** and moves on to analyze the next page.
+Consider a **navigation bar** of a website. During a Discovery, the proxy will come across the navbar *for the first time* on the landing page. It will aggregate the word count of the block elements in the navigation bar as **unique** and move on to analyze the next page.
 
 Of course, navigation bars are such that they are shown on all pages of a website, so when the proxy sees the same navigation bar for the *second time* somewhere else, it doesn't count it as unique: instead, it adds the associated word count as a **102% repetition**.
 
@@ -122,13 +122,13 @@ function off98() {
 <tr>
 <td class="pad" onmouseover="$('.101').css('background-color', 'yellow'); $('.not101').css('background-color', 'LightGreen');" onmouseout="$('.101').css('background-color', 'white'); $('.not101').css('background-color', 'white');"><div class="src"><span class="101">The <b>quick, brown</b> <a href="http://en.wikipedia.org/wiki/Fox">fox</a> jumps over the lazy dog. The dog gets really angry, and chases away the fox. The fox regrets the whole thing and quits jumping, <i>leading</i> to its ultimate demise. The dog lives happily ever after. The End of story 1.</span></div></td>
 <td class="pad" onmouseover="$('.101').css('background-color', 'yellow'); $('.not101').css('background-color', 'LightGreen');" onmouseout="$('.101').css('background-color', 'white'); $('.not101').css('background-color', 'white');"><div class="tar"><span class="101">The <b>quick, brown</b> <a href="http://en.wikipedia.org/wiki/Fox">fox</a> jumps over the lazy dog. The dog gets really angry, and chases away the fox. The fox regrets the whole thing and quits jumping, <i>leading</i> to its ultimate demise. The dog lives happily ever after. The End of story 1.</span> <span class="not101">Not!</span></div></td>
-<td class="pad" translate="no">101%, 5 repetitions. By adding another segment to the block, the first 5 sentences become 101% repetitions, but the last one is unique, therefore it is not a 102% match.</td>
+<td class="pad" translate="no">101%, 5 repetitions. By adding another segment to the block, the first 5 sentences become 101% repetitions, but the last one is unique; therefore, it is not a 102% match.</td>
 </tr>
 
 <tr>
 <td class="pad" onmouseover="on100();" onmouseout="off100();"><span class="one">The <b>quick, brown</b> <a href="http://en.wikipedia.org/wiki/Fox">fox</a> jumps over the lazy doge.</span> <span class="two">The doge gets really angry, and chases away the fox.</span> <span class="three">The foxe regrets the whole thing and quits jumping, <i>leading</i> to its ultimate demise.</span> <span class="four">The doge lives happily ever after.</span> <span class="five">The End of story 2.</span></td>
 <td class="pad" onmouseover="on100();" onmouseout="off100();"><span class="five">The End of story 2.</span> <span class="four">The doge lives happily ever after.</span> <span class="three">The foxe regrets the whole thing and quits jumping, <i>leading</i> to its ultimate demise.</span> <span class="two">The doge gets really angry, and chases away the fox.</span> <span class="one">The <b>quick, brown</b> <a href="http://en.wikipedia.org/wiki/Fox">fox</a> jumps over the lazy doge.</span></td>
-<td class="pad" translate="no">100%, 5 repetitions. The contents are the same, but the order is reversed, thefore they are not 101 matches anymore.</td>
+<td class="pad" translate="no">100%, 5 repetitions. The contents are the same, but the order is reversed; therefore, they are not 101% matches anymore.</td>
 </tr>
 
 <tr>

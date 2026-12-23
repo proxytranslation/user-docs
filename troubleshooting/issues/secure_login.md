@@ -22,7 +22,7 @@ To scan content behind secure login, please follow this procedure:
 
 5. Open your browser's DevTools from the Menu (F12 on Windows).
 
-6. Go to** Network** and reload the page.
+6. Go to **Network** and reload the page.
 
 ![Getting the cookie](./../../img/misc/network_dev.jpg)
 

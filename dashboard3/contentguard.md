@@ -35,7 +35,7 @@ To enable ContentGuard settings after support has made the necessary adjustments
 
 1. Go to your **Dashboard**.
 2. Navigate to your project.
-3. Open **Settings > ContentGuard Configuration > Enable ContentGuard**
+3. Open **Settings > ContentGuard Configuration > Enable ContentGuard**.
 
 You can tailor ContentGuard's behavior according to your needs in the project Dashboard. Two main settings are available:
 

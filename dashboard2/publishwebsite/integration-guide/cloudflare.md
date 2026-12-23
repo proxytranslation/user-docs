@@ -1,4 +1,4 @@
-# Subdirectory publishing via CloudFlare Workers
+# Subdirectory publishing via Cloudflare Workers
 
 Cloudflare Workers is a serverless application platform. As it can work with HTTP requests, it can be used instead of a complex reverse proxy setup for subdirectory publishing of the translated website.
 
@@ -50,13 +50,13 @@ async function handleRequest(request) {
 
 With these details on hand, you can follow the following steps:
 
-1. Log in to your CloudFlare dashboard and head to the *Workers* section.
-    - If you've not used CloudFlare Workers before, you must choose a subdomain and a plan. For the purposes of this guide, we'll assume that the domain chosen is `translationproxy-worker`. 
+1. Log in to your Cloudflare dashboard and head to the *Workers* section.
+    - If you've not used Cloudflare Workers before, you must choose a subdomain and a plan. For the purposes of this guide, we'll assume that the domain chosen is `translationproxy-worker`. 
 2. Click *Create a Service*
-3. Fill in the *Service name* field with an appropriate name. `translationproxy-domainname` would be suitable in general so in our case, we'll just use that: `translationproxy-example`.
-4. You don't need to change the starter, we'll overwrite it anyway, so you can simply click *Create service*. You'll be navigated to the settings section of the newly created Worker.
+3. Fill in the *Service name* field with an appropriate name. `translationproxy-domainname` would be suitable in general, so in our case, we'll just use that: `translationproxy-example`.
+4. You don't need to change the starter; we'll overwrite it anyway, so you can simply click *Create service*. You'll be navigated to the settings section of the newly created Worker.
 5. Click on *Quick edit*. You'll be navigated to the code editor. 
-6. Delete all the example code that CloudFlare provides and add the snippet we provide.
+6. Delete all the example code that Cloudflare provides and add the snippet we provide.
     - **NOTE:** If you wish to add more target languages, change the `redirectPaths` and `proxyUrls` variables accordingly. 
 7. Click *Save and Deploy*
 8. Test it by opening the URL of the Worker on the translated path. In our case, that would be https://translationproxy-worker.translationproxy-worker.workers.dev/de/. It should load the translated site.
@@ -65,8 +65,8 @@ With these details on hand, you can follow the following steps:
 11. Enter your domain. In our example it is `*.example.com/*`.
     - **NOTE:** Only routes of hostnames configured on Cloudflare can be specified, so if your domain isn't yet configured, you must do so via the *Add site* button in the top bar. Adding further DNS records is likely required to do so.
 12. Your environment will now respond to requests to `*.example.com/*`. You can verify that the translated site loads at, in our case, https://example.com/de/
-13. With that, the CloudFlare Worker configuration is complete.
+13. With that, the Cloudflare Worker configuration is complete.
 
-Make sure that [Rocket Loader](https://support.cloudflare.com/hc/en-us/articles/200168056-What-does-Rocket-Loader-do-) is disabled when using CloudFlare!
+Make sure that [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/) is disabled when using Cloudflare!
 
 These instructions are up-to-date as of 04/03/2022.

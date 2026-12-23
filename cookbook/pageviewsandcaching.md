@@ -18,15 +18,15 @@ Website owners/maintainers usually focus on tracking the number of *page views* 
 
 Such analytics count *end user visits*, where we generally expect one additional page view to show up in our Google Analytics View each time a user loads a page on the site.
 
-Requests from bots of search engines and request where Javascript is not run (e.g. a JS-disabled browser, `HTTtrack` or command-line tools such as `cURL` and `wget`) do not result in a "visit".
+Requests from bots of search engines and requests where JavaScript is not run (e.g. a JS-disabled browser, `HTTrack` or command-line tools such as `cURL` and `wget`) do not result in a "visit".
 
 The proxy pricing system **does not** refer to this understanding of a page request.
 
 #### HTTP Requests
 
-Refreshing the page with a devtool's Network tab openend, or using the Content Breakdown section of [www.webpagetest.org](https://www.webpagetest.org) for a page shows you that a modern webpage heavily relies on multiple resources (HTML, CSS, JS files, images, fonts etc.) over several domains to construct the unified whole shown to the user. By *page requests*, then, we mean the number of distinct **HTTP requests** for such resources.
+Refreshing the page with a devtool's Network tab opened, or using the Content Breakdown section of [www.webpagetest.org](https://www.webpagetest.org) for a page shows you that a modern webpage heavily relies on multiple resources (HTML, CSS, JS files, images, fonts etc.) over several domains to construct the unified whole shown to the user. By *page requests*, then, we mean the number of distinct **HTTP requests** for such resources.
 
-It is this sense that the pricing system uses the term. The proxy is a technical solution to process and translate HTTP requests between the visitor and the original site, and any HTTP request that has to be relayed between the user and the server is counted as 1 page request.
+It is in this sense that the pricing system uses the term. The proxy is a technical solution to process and translate HTTP requests between the visitor and the original site, and any HTTP request that has to be relayed between the user and the server is counted as 1 page request.
 
 This is regardless of the type of content: whether HTML, an [XHR/AJAX request](https://en.wikipedia.org/wiki/Ajax_%28programming%29) or a static resource, it will be counted as a page request if the proxy has to process it.
 
@@ -34,7 +34,7 @@ It is easy to see now why understanding the number of requests going into a page
 
 The ideal case, of course, is 1 page request per 1 user visit (meaning that only the HTML document has to be translated and served). Although this ideal case might not be attainable in all cases, it very often is.
 
-See the next section for a suggested manual approach of evaluating a page load.
+See the next section for a suggested manual approach to evaluating a page load.
 
 In this section, we'll go over the various ways you can *reduce the number of requests* and consequently, project costs.
 
@@ -46,7 +46,7 @@ Optimization means preventing HTTP requests from reaching the proxy. In practice
 
 2. ensure that "auxiliary" content such as CSS and JS files and images is served from a CDN
 
-3. caching intra-domain resources
+3. cache intra-domain resources
 
 #### Remapping
 
@@ -54,11 +54,11 @@ The proxy billing system is only concerned with those requests that are forced t
 
 If *www.example.com* is being translated into German and published on *de.example.com*, any URLs in the source that point to the original server (that is, are intra-domain) will be **remapped** to refer to the translated domain over the proxy.
 
-But useful exceptions should be made. For example, images that are not localized do not get mapped by default, which means that the image will be downloaded from the original *www.example.com* site instead of the TL domain, naturally preventing an HTTP request from going through the proxy. Altough a tweak exists in Advanced settings to force images through the proxy, you should consider the cost implications of this tweak before turning it on (and look into the subsection on caching to offset increased costs).
+But useful exceptions should be made. For example, images that are not localized do not get mapped by default, which means that the image will be downloaded from the original *www.example.com* site instead of the TL domain, naturally preventing an HTTP request from going through the proxy. Although a tweak exists in Advanced settings to force images through the proxy, you should consider the cost implications of this tweak before turning it on (and look into the subsection on caching to offset increased costs).
 
 The `__ptNoRemap` HTML class is handled specially by the proxy. If this class name is detected, the `href` or `src` attribute of the given element will not be mapped to the proxy (avoiding the request cost). 
 
-For example, on a project for `www.example.com`, an achor tag such as
+For example, on a project for `www.example.com`, an anchor tag such as
 
 ``` html
 <script src="https://www.example.com/client.min.js"></script>
@@ -86,7 +86,7 @@ The simplest way to prevent an HTTP request to the project domain is to offload 
 
 (_Note: not to be confused with Source and Target caches!_)
 
-Many static resources need no processing whatsoever by the translation proxy, and become cost overhead if funneled through it. But it is also often the case that it impossible to avoid having these request go through. What to do in these cases? Enter public caching.
+Many static resources need no processing whatsoever by the translation proxy, and become cost overhead if funneled through it. But it is also often the case that it is impossible to avoid having these requests go through. What to do in these cases? Enter public caching.
 
 HTTP supports what is called a `Cache-Control` header that can be added by the server to a response. The content of this header instructs public caching nodes on the network on how to store a static copy of the resource for a time.
 
@@ -100,13 +100,13 @@ This way, the caching/serving/trafficking burden evens out on the network, and m
 
 Keep the following important points in mind:
 
-1. Caching naturally introduces **update delays**. A user getting cached content will have to wait for it expire before seeing a new version.
+1. Caching naturally introduces **update delays**. A user getting cached content will have to wait for it to expire before seeing a new version.
 
-2. Frequently updated HTML pages (such as those with a newsstream) should not be targeted for caching, and URLs serving **dynamic resources should never be cached!**
+2. Frequently updated HTML pages (such as those with a news stream) should not be targeted for caching, and URLs serving **dynamic resources should never be cached!**
 
 3. Public caching works best with **static resources** (JS, CSS and images) and **versioned URLs**.
 
-4. It is **impossible** to reach a cached resource coming in from the server side. Neither the original site, nor the proxy can tell a node to throw a cached version away. Only expiry will do that. This is architectural, the HTTP protocol does not provide a method to send cache invalidation notifications to arbitrary nodes. The upshot is that while it might seem sensible (from a cost-reduction perspective) to add as huge `max-age` values as possible, this is highly recommended **against**. Unless the URL of the given resource is versioned to allow for updates anytime, users may end up "walled out" by a cache storing an image for weeks, for example.
+4. It is **impossible** to reach a cached resource coming in from the server side. Neither the original site, nor the proxy can tell a node to throw a cached version away. Only expiry will do that. This is architectural: the HTTP protocol does not provide a method to send cache invalidation notifications to arbitrary nodes. The upshot is that while it might seem sensible (from a cost-reduction perspective) to add as huge `max-age` values as possible, this is highly recommended **against**. Unless the URL of the given resource is versioned to allow for updates anytime, users may end up "walled out" by a cache storing an image for weeks, for example.
 
 A measure of carefulness is advised!
 
@@ -114,7 +114,7 @@ A measure of carefulness is advised!
 
 If you find that very sensible defaults are coming in from the original server, that is very good news, but it is also a fact that such is not always the case.
 
-To adjust `Cache-Control` on the proxy-side, go to Dashboard > Path settings to override headers on a URL or prefix-basis. See the [Path settings](../../dashboard2/pathsettings.html) documentation to learn more about overriding/fine-tuning Cache-Control headers.
+To adjust `Cache-Control` on the proxy-side, go to Dashboard > Path settings to override headers on a URL or prefix-basis. See the [Path settings](../dashboard2/pathsettings.html) documentation to learn more about overriding/fine-tuning Cache-Control headers.
 
 ### References
 

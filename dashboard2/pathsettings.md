@@ -1,6 +1,6 @@
 ## Path prefix overrides
 
-The proxy supports the declaration and use of rules called path overrides (alternatively called _Subtree Overrides_). They can be used to apply a variety of changes to an exact (e.g. `/about-us.html`) or prefix paths (e.g. all pages under `/products`). 
+The proxy supports the declaration and use of rules called path overrides (alternatively called _Subtree Overrides_). They can be used to apply a variety of changes to exact (e.g. `/about-us.html`) or prefix paths (e.g. all pages under `/products`). 
 
 ![Path prefix overrides dialog default view](../img/dashboard2/path_settings_default.png)
 

@@ -1,22 +1,22 @@
 # Whitelabel Setup
 
->Note: This article will use variable values, that will change for
+>Note: This article will use variable values that will change for
 >everyone. These variables are written here in the UNIX style of
 >`${VARIABLE_NAME}`. When providing us information, simply replace the
 >entire construct (not just the name itself) with the data in mind.
->There is also "global" variable to keep in mind: `${APP_DOMAIN}`
->refers to the domain chosen in point #3 to serve the translation proxy on.
+>There is also a "global" variable to keep in mind: `${APP_DOMAIN}`
+>refers to the domain chosen in point #4 to serve the translation proxy on.
 
 1. A €200 monthly fee: the translation proxy under your own brand
-   name is special service, offered to customers who cater not only to
+   name is a special service, offered to customers who cater not only to
    one or two clients, but put their weight behind the punch and open
    up whole new markets with our proxy solution.
    
 2. At least a yearly commitment to the whitelabeled brand.
 
-2. A one-time setup fee of €200.
+3. A one-time setup fee of €200.
 
-3. A custom domain name: you will need a place to serve the translation proxy (as
+4. A custom domain name: you will need a place to serve the translation proxy (as
    well as any previews) on. Generally, our clients settle on
    `app.${yourdomain}.com`, but we can use practically anything that
    comes to your mind - the only limitation is that we are unable to
@@ -25,13 +25,13 @@
    something, and we set up your branded version of the proxy, it becomes fixed,
    so your decision is final.
 
-4. Two logos: one goes on the Dashboard, the other goes on the
+5. Two logos: one goes on the Dashboard, the other goes on the
    Workbench. They should be transparent PNGs, ideally, but we can use
    other file formats as well. However, their dimensions are fixed:
    the Dashboard logo is set at 200x62px, while the Workbench logo
    needs to be 109x44px.
 
-5. An SSL certificate: the translation proxy uses encrypted channels
+6. An SSL certificate: the translation proxy uses encrypted channels
    to communicate on, and for that, we require an SSL certificate to
    be made out for the domain name of your choice, and any subdomains
    it may have - the translation proxy uses your "app domain" to serve
@@ -45,11 +45,11 @@
    a Certificate Signing Request (CSR) for the certificate, which we
    will have to provide.
 
-In order to generate a CSR for you, you'll need to provide a few
-pieces of data related to your company, which need to be incorporated
-into the certificate. Please provide the following by replacing the
-fields (this should look fairly familiar to your IT department) with
-the appropriate data.
+   In order to generate a CSR for you, you'll need to provide a few
+   pieces of data related to your company, which need to be incorporated
+   into the certificate. Please provide the following by replacing the
+   fields (this should look fairly familiar to your IT department) with
+   the appropriate data.
 
 	1. `countryName_default = ${COUNTRY}`
     
@@ -63,7 +63,7 @@ the appropriate data.
     
 	6. `organizationalUnitName_default = ${ORG_UNIT}`
     
-6. The final step is to configure your DNS servers; and if you use
+7. The final step is to configure your DNS servers; and if you use
    Google Apps for `yourdomain.com`, the setup process will require
    someone with Google Apps admin rights as well. You will need to add
    the following CNAME records to enable the translation proxy on your domain:
@@ -74,15 +74,15 @@ the appropriate data.
     
 	3. `*.${APP_DOMAIN}` CNAME `ghs.domainverify.net`
     
-7. In order for the translation proxy to be able to send emails from under your
+8. In order for the translation proxy to be able to send emails from under your
    domain, you will need to provide authorization to the email
    service. This is done by adding a couple of specialized DNS records:
     
 	1. `${SELECTOR}._domainkey.${APP_DOMAIN}` TXT `${DKIM_KEY}` - these values will be provided to you as they are domain-dependent.
 
-	3. `v=spf1 include:sparkpostmail.com ?all`; or if you're already using an SPF record, add `include:sparkpostmail.com` just before the last operator.
+	2. `v=spf1 include:sparkpostmail.com ?all`; or if you're already using an SPF record, add `include:sparkpostmail.com` just before the last operator.
     
-8. Finally, if you want, you can specify the following information to
+9. Finally, if you want, you can specify the following information to
    customize the white label experience (this is completely voluntary
    and can be changed at any time):
 
@@ -102,7 +102,7 @@ the appropriate data.
     
 	8. quote and wordcount signer: Person signing the quote and word count emails
 
-Once all seven main points are settled, and we have the logos and the
+Once the first eight points are settled, and we have the logos and the
 SSL certificate with us, we'll set up the white label version for you,
 and you'll be ready to start cracking your target market wide open.
 

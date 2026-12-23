@@ -18,13 +18,13 @@ Pages are links that contain translatable content. By default, these are the HTM
 
 Resources are images, PDFs and similar that the proxy can't automatically extract content from. However, you may want to localise these by uploading a replacement. 
 
-External links (like those pointing to YouTube videos) can be replaced (e.g. if the video is available in the target language). Note that if you are working on a project for `www.example.com`, `blog.example.com` is considered *external* to it
+External links (like those pointing to YouTube videos) can be replaced (e.g. if the video is available in the target language). Note that if you are working on a project for `www.example.com`, `blog.example.com` is considered *external* to it.
 
 There should be no entries under Unknown but if you can't find something you may want to check it here. 
 
 Above the list itself, there are multiple actions you can do and filters. These are:
 
-- **Switch to flat/folder view**: Switch between the flat view (default for resources), which is just a list of URLs similar to the old Dashboard and the folder view (default for pages) that allows you to see the pages as if they were files on your computer. External links are only available in flat view so this option is hidden for them.
+- **Switch to flat/folder view**: Switch between the flat view (default for resources), which is just a list of URLs similar to the old Dashboard, and the folder view (default for pages) that allows you to see the pages as if they were files on your computer. External links are only available in flat view so this option is hidden for them.
  
 - **Show/hide preview** (only for resources): Whether to load the images or just display their filename. If you have a slow connection or a data cap, we recommend hiding these.
 
@@ -34,7 +34,7 @@ Above the list itself, there are multiple actions you can do and filters. These 
 
 - **Mass page exclusion**: Enter a list of URLs that you wish to exclude. Use this when you can't add an exclusion rule. You also have the option to "un-exclude" aka include some pages again.
 
-- **Update translation progress**: Updates the bars showing the progess. This can take from a few seconds to a few minutes of time to finish, depending on the amount of content to be aggregated.
+- **Update translation progress**: Updates the bars showing the progress. This can take from a few seconds to a few minutes of time to finish, depending on the amount of content to be aggregated.
 
 - **Reload**: Reloads the list of pages. 
 
@@ -42,13 +42,13 @@ Above the list itself, there are multiple actions you can do and filters. These 
 
 Note that some of them are only available for either of the types.
 
-Below these actions, you can search by file name or filter pages, resources and external links 
+Below these actions, you can search by file name or filter pages, resources and external links: 
 
 - By their inclusion status,
 
-- Their extension (especially useful for resources)
+- By their extension (especially useful for resources)
 
-- Their [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types "MDN web docs"). Note that the extension of a file isn't necessarily the same as its mime type. 
+- By their [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types "MDN web docs"). Note that the extension of a file isn't necessarily the same as its MIME type. 
 
 ### Page details and options
 
@@ -58,13 +58,13 @@ Clicking on a page in the list reveals further information about it on the right
  
 There are a number of states that a page can be in throughout the lifetime of a project:
 
-- **Unvisited**: Indicates pages that were already seen in the source of another page, added to the list, but for one reason or another, not visited by a crawler. For example, if you run a Discovery with a page limit of 8 and allow it to collect new URLs at the same time, it will likely visit the landing page, "/". The landing page is likely contain many references to various pages on the same domain. The Discovery will exit after 8 pages, but also add the rest as "Unvisited".
+- **Unvisited**: Indicates pages that were already seen in the source of another page, added to the list, but for one reason or another, not visited by a crawler. For example, if you run a Discovery with a page limit of 8 and allow it to collect new URLs at the same time, it will likely visit the landing page, "/". The landing page is likely to contain many references to various pages on the same domain. The Discovery will exit after 8 pages, but also add the rest as "Unvisited".
 
 - **Discovered**: Pages that were included in a word count previously are said to be Discovered. The content on them is accounted for in at least one of the word count statistics, but the translatable content **has not been extracted for translation** yet.
 
 - **NEW**: "New" in this part refers to the fact that the page's content is extracted and in a "pristine" state: no entries on it have been translated yet. It is usual to find pages in "NEW" state right after the first content extraction crawl (when a project has all the content ready for translation, but no translations have been provided yet).
 
-- **Progress bar**: will be shown when a non-zero percentage of the entries that the given page refers to have been translated. Note that due to automatic propagation, translating one entry can influence the progress bars of multiple pages). Hovering over the progress bar will show more specific numbers in the tooltip, but progress is also color-coded as follows (end value decimal places are omitted):
+- **Progress bar**: will be shown when a non-zero percentage of the entries that the given page refers to have been translated. Note that due to automatic propagation, translating one entry can influence the progress bars of multiple pages. Hovering over the progress bar will show more specific numbers in the tooltip, but progress is also color-coded as follows (end value decimal places are omitted):
 
   - `progress < 30%` - red
   - `progress < 60%` - yellow
@@ -79,7 +79,7 @@ You can right-click on a page to display page-specific actions. Again, depending
 
 - **X proxy**: In this mode, all content that the proxy can pick up is replaced with `x`s. This mode can be used to find content inserted via JavaScript and such because these won't be `x`ed out.
 
-- **X80 & X130 proxies**: These mode behave like the x proxy but simulate different lengths of text by shortening or expanding it to 80% and 130% respectively. This mode is useful to detect layout anomalies that arise from text expansion.
+- **X80 & X130 proxies**: These modes behave like the x proxy but simulate different lengths of text by shortening or expanding it to 80% and 130% respectively. These modes are useful to detect layout anomalies that arise from text expansion.
 
 - **Dummy proxy**: Displays the page as received from the original server. Use this to debug issues where you suspect the original server treats the proxy differently than other users (e.g. the firewall blocks it by IP).
 
@@ -92,12 +92,12 @@ You can right-click on a page to display page-specific actions. Again, depending
   - `b`: The translation is the same as the source *or* it was translated but the translation was removed.
   - `c`: The segment is translated.
   
-  We hope to further improve this mode. If you have any suggestion, please don't hesitate to contact support.
+  We hope to further improve this mode. If you have any suggestions, please don't hesitate to contact support.
   
 - **Pre-translate**: Brings up the pre-translate dialog for this specific page.
 
   
-- **Translation workbench (list or highlight view)**: Brings up the Workbench which is an online computer assisted translation tool. List view is similar to what you'd find when using MemoQ. A list of segments and their translations side by side wiht suggestions from the TM on the right and an editor near the bottom. Highlight view is similar but instead of the segment list, the page is loaded and you can hover on the text that you need to translate. This allows in-context translation.
+- **Translation workbench (list or highlight view)**: Brings up the Workbench, which is an online computer-assisted translation tool. List view is similar to what you'd find when using memoQ: a list of segments and their translations side by side with suggestions from the TM on the right and an editor near the bottom. Highlight view is similar but instead of the segment list, the page is loaded and you can hover on the text that you need to translate. This allows in-context translation.
  
 - **Exclude/select**: Allows you to mark the specific page as translatable or excluded.
 
@@ -109,21 +109,21 @@ You can right-click on a page to display page-specific actions. Again, depending
 
 ### Page deletion
 
-A project, especially one with few inclusion/exclusion rules or one that uses URLs with many query parameters can over time accrue many pages in the page list. Page deletion is now available as a user feature.
+A project, especially one with few inclusion/exclusion rules or one that uses URLs with many query parameters, can over time accrue many pages in the page list. Page deletion is now available as a user feature.
 
 By clicking on the **Trashcan** icon on the _Pages list_ page, a pop-up window shows up. 
 
 ![Delete pages pop-up](/img/dashboard2/page-deletion1.png)
 
-There is an option to select what kind of content you want to delete, _pages_, _resources_, and _unknown_. The default option is _pages_, which will only look for pages matching the regex. 
+There is an option to select what kind of content you want to delete: _pages_, _resources_, and _unknown_. The default option is _pages_, which will only look for pages matching the regex. 
 
 The most important part of the process is defining the right **regular expression (regex)** for your needs. (You can find an online regex tester [_here_](https://regex101.com/).)
 
-Once you have your regular expression ready, by checking the checkbox _Dry run: preview the URLs to be deleted_ and clickick the **Preview** button, you can run a preview of the pages that are about to be deleted to avoid incidents like deleting pages by mistake, and you can also check if the pattern matching found each and every page you intend to get rid of. 
+Once you have your regular expression ready, by checking the checkbox _Dry run: preview the URLs to be deleted_ and clicking the **Preview** button, you can run a preview of the pages that are about to be deleted to avoid incidents like deleting pages by mistake, and you can also check if the pattern matching found each and every page you intend to get rid of. 
 
-Once you made sure you want to delete all the pages in the preview, just uncheck the checkbox _Dry run: preview the URLs to be deleted_ and hit the **Delete** button. 
+Once you have made sure you want to delete all the pages in the preview, just uncheck the checkbox _Dry run: preview the URLs to be deleted_ and hit the **Delete** button. 
 
-You will get notifications through the process. Once the page deletion is ready, you can refresh the pages list, and the desired pages should be removed. 
+You will get notifications throughout the process. Once the page deletion is ready, you can refresh the pages list, and the desired pages should be removed. 
 
 Deleting pages from the project does not prevent them from being re-added, at least not in itself (for that, additional configuration is needed that actually addresses the root cause of the page being added, for example ignoring query parameters or excluding pages from the Crawls).
 
@@ -160,6 +160,6 @@ A few points of note concerning inclusion/exclusion rules:
 
 **NOTE:** If all pages are excluded on a project, crawls *cannot be started*, even if the currently active rules would allow for the inclusion of *some, as-of-yet undiscovered page*. In this case, crawls will exit after 0 pages visited. You have to ensure an entry point: that at least one of the known pages is in an included state. Otherwise, the crawler can't set its foot in the door.
 
-Though it may seem nonsensical to exclude every single URL on a project, we note this unusal case because it can come about from inadvertent use of *inclusion rules*.
+Though it may seem nonsensical to exclude every single URL on a project, we note this unusual case because it can come about from inadvertent use of *inclusion rules*.
 
 Consider, for example, that if you set `/en/` as the sole "Include only" rule on your project, but no page starting with `/en/` is in the page list, then not a single valid entry point is provided to the crawler.

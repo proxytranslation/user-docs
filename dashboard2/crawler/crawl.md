@@ -1,7 +1,7 @@
 Crawl types
 ===========
 
-Presumably, one of the most important tools for your working process is the crawler, since it allows you to map out sites by running a _Wordcount (Discovery)_ for proposals for instance or start _Content extraction (Scan)_ for
+Presumably, one of the most important tools for your working process is the crawler, since it allows you to map out sites by running a _Wordcount (Discovery)_ for proposals, for instance, or starting _Content extraction (Scan)_ for
  translation. There are two more crawling options, and we will discuss these as well in this article. You can set up crawls using the [Crawl wizard](crawlwizard.html).
 
 You can also read a more technical description of the crawler [here](../../tech-manual/crawler.html).
@@ -22,13 +22,13 @@ Based on what a limited Discovery tells you about a site, you can set prefix exc
 By increasing the page limit and running Discoveries in succession while adjusting your inclusion/exclusion rules, you can work your way through a site structure incrementally.
 Of course, if you have a clear idea of the size of the site, you can always set up an unlimited Discovery, wait for it to finish and set up your exclusion rules afterwards. We don't recommend running unlimited crawls. It's always safer to add a large limit instead.
 
-Once the discovery is ready, you will receive an e-mail notification and the statistics will show up on the _Crawl list_ page. Based on this you can give a rough estimation for the website translation cost - both in time and money.
+Once the discovery is ready, you will receive an e-mail notification and the statistics will show up on the _Crawl list_ page. Based on this you can give a rough estimation of the website translation cost - both in time and money.
 
 ## Content extraction (Scan)
 
-The main difference between Wordcount (Discovery) and Content extraction (Scan) is that Wordcount does not extract or store content. They are used for statistical purposes, such as providing a word count or mapping a site’s URL structure.
+The main difference between Wordcount (Discovery) and Content extraction (Scan) is that Wordcount does not extract or store content. It is used for statistical purposes, such as providing a word count or mapping a site’s URL structure.
 
-A Content extraction (Scan), however, writes into the database. It extracts and stores the source content to be translated. New source words added to the database are billed, therefore care must be taken when starting Scans. If you are not really sure about a site, stick to Discovery until you gain a better understanding of its structure! Unlimited Scans especially require attention: they will relentlessly add all content to the database according to the specification you set for them and are likely to only stop when your wallet is depleted.
+A Content extraction (Scan), however, writes into the database. It extracts and stores the source content to be translated. New source words added to the database are billed; therefore, care must be taken when starting Scans. If you are not really sure about a site, stick to Discovery until you gain a better understanding of its structure! Unlimited Scans especially require attention: they will relentlessly add all content to the database according to the specification you set for them and are likely to only stop when your wallet is depleted.
 
 Settings you used to experiment with Discoveries can also be used to initiate Scans - for a detailed explanation of the different settings, please take a look at the menu called [_Crawl Wizard_](crawlwizard.html).
 
@@ -36,7 +36,7 @@ There is a card called _Database word & repetition analysis_ on the _Project ove
 
 ## New content detection
 
-New Content Detection is basically a hybrid between the Wordcount (Discovery) and Content extraction (Scan). It runs through the set of pages selected for translation, but it does not store content at all, it's just providing a wordcount statistics based on pre-existing source entries.
+New Content Detection is basically a hybrid between the Wordcount (Discovery) and Content extraction (Scan). It runs through the set of pages selected for translation, but it does not store content at all; it just provides wordcount statistics based on pre-existing source entries.
 
 ## TLS Content extraction (Scan)
 

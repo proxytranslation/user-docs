@@ -6,19 +6,19 @@ When you import your translated XLIFF file back to the proxy, you will receive a
 - Warning:
 - Info:
   
-If you see other than ‘**Error: 0**’ in your notification mail, the XLIFF file needs fixing. Usually these are tag placement errors that can be easily fixed in a text editor like Notepad++ or Sublime (the ones that have syntax highlighting, to make this fixing job easier), yet they do need attention, as the corresponding translation will not show up on the website.
+If you see anything other than ‘**Error: 0**’ in your notification mail, the XLIFF file needs fixing. Usually these are tag placement errors that can be easily fixed in a text editor like Notepad++ or Sublime (the ones that have syntax highlighting, to make this fixing job easier), yet they do need attention, as the corresponding translation will not show up on the website.
 
 - Open the XLIFF in your text editor
 
 - Open the log file and check the error message(s)
 
-- Do the necessary corrections in your XLIFF (see ‘Troubleshooting’)
+- Make the necessary corrections in your XLIFF (see ‘Troubleshooting’)
 
 - Save & upload the corrected XLIFF
   
-In very serious cases the import might fail completely, but this is very rare. These cases include: attempt to upload an XLIFF related to another project, XLIFF with target language that doesn't exist in the project, and fully invalid XML in the file. In most cases the file is imported, only the faulty entries are omitted.
+In very serious cases the import might fail completely, but this is very rare. These cases include: an attempt to upload an XLIFF related to another project, an XLIFF with a target language that doesn't exist in the project, and fully invalid XML in the file. In most cases the file is imported; only the faulty entries are omitted.
   
-Please note that you need XLIFF files. Ideally, the export format of the CAT-tool should be the same as the import format, and as you import an XLIFF file for translation, the output should also be a standard XLIFF file. However, some versions of Studio tend to create an **SDLXLIFF** file upon exporting the translation. In this case, simply use the "**Finalize**" batch task or open the document in the **Editor**, press **SHIFT+F12** and select the target file location. This will create the XLIFF file for you (instead of SDLXLIFF).
+Please note that you need XLIFF files. Ideally, the export format of the CAT tool should be the same as the import format, and as you import an XLIFF file for translation, the output should also be a standard XLIFF file. However, some versions of Studio tend to create an **SDLXLIFF** file upon exporting the translation. In this case, simply use the "**Finalize**" batch task or open the document in the **Editor**, press **SHIFT+F12** and select the target file location. This will create the XLIFF file for you (instead of SDLXLIFF).
 
 You might also need to disable segment info storage in Studio (***Options -> File Types -> XLIFF -> Settings -> 'Do not store segmentation information in the translated file'*** should be checked). This may require creating a new project.
 
@@ -30,7 +30,7 @@ You might also need to disable segment info storage in Studio (***Options -> Fil
 
 1. Open both the **XLIFF file** and the **error log** in a text editor.
 
-2. Select & copy the ***TM-key*** of the faulty entry, the part after ‘(trans-unit id="xxxxx)_tm:’ in parenthesis right after the error message
+2. Select & copy the ***TM-key*** of the faulty entry, the part after ‘(trans-unit id="xxxxx)_tm:’ in parentheses right after the error message
 
 ![Select TM-key](/img/select-ID.png)
 
@@ -44,9 +44,9 @@ You might also need to disable segment info storage in Studio (***Options -> Fil
 
 ***OR, alternatively,***
 
-1. Go back to your CAT tool, where you did the translation and open the faulty file for editing
+1. Go back to your CAT tool, where you did the translation, and open the faulty file for editing
    
-2. Run QA. It will list you all the tag mismatches
+2. Run QA. It will list all the tag mismatches.
 
 3. Navigate to the faulty segment(s) and fix the tags
 
@@ -60,7 +60,7 @@ Practically this means that there is an extra space before the starting `<target
 
 1. Open both the **XLIFF file** and the **error log** in a text editor
 
-2. Select & copy the ***TM-key*** of the faulty entry, the part after ‘(trans-unit id="xxxxx)_tm:’ in parenthesis right after the error message
+2. Select & copy the ***TM-key*** of the faulty entry, the part after ‘(trans-unit id="xxxxx)_tm:’ in parentheses right after the error message
 
 ![Select TM-key](/img/select-ID.png)
 
@@ -74,16 +74,16 @@ Practically this means that there is an extra space before the starting `<target
 
 ***OR, alternatively,***
 
-1. Go back to your CAT tool, where you did the translation and open the faulty file for editing
+1. Go back to your CAT tool, where you did the translation, and open the faulty file for editing
 
-2. Run QA. It will list you all the tag mismatches
+2. Run QA. It will list all the tag mismatches.
 
 3. Navigate to the faulty segment(s) and fix the tags
 
 4. Export the corrected file and upload it. It should give no error message now.
 
 
-**IMPORTANT!** Most of these issues can be avoided if the QA parameters of your CAT tool are set up properly, and you run QA before exporting your XLIFF files. Please make sure to check your translation for tag consistency and extra spaces; these are critical errors in website translation that can spoil the code.**
+**IMPORTANT!** Most of these issues can be avoided if the QA parameters of your CAT tool are set up properly, and you run QA before exporting your XLIFF files. Please make sure to check your translation for tag consistency and extra spaces; these are critical errors in website translation that can spoil the code.
 
 **Error**: *Illegal character*
 
@@ -93,7 +93,7 @@ The reason for this error is usually a coding mismatch: all our XLIFF files are 
 
 1. Open both the **XLIFF file** and the **error log** in a text editor
 
-2. Select & copy the ***TM-key*** of the faulty entry, the part after ‘(trans-unit id="xxxxx)_tm:’ in parenthesis right after the error message
+2. Select & copy the ***TM-key*** of the faulty entry, the part after ‘(trans-unit id="xxxxx)_tm:’ in parentheses right after the error message
 
 ![Select TM-key](/img/select-ID.png)
 

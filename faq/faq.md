@@ -14,7 +14,7 @@ This requires that jp.example.com be mapped to the cloud proxy application in t
 
 ### **Does the proxy host a copy of my site?**
 
-No. The proxy does not store any copies of the original site pages, it only stores translations, which it uses to process responses served by the original site to visitor's queries.
+No. The proxy does not store any copies of the original site pages; it only stores translations, which it uses to process responses served by the original site to visitors' queries.
 
 There is one exception to this principle: if a source cache is built and enabled for a proxy mode, that cached version of the page will be used in place of the origin server's response.
 
@@ -34,13 +34,13 @@ Repetition statistics make the most sense in a site-wide context. The problem wi
 
 The prices themselves can be made translation-invariable, but real-time price handling for different currencies will have to be implemented by the client on the source site, making it possible for the proxied site to access the locale-specific information. Pricing of products and services also has legal / market implications that are beyond the tasks of LSPs. Of course, once currency-specific information is accessible from the original site, we are happy to help with integrating any backend calls / ajax requests on the proxy.
 
-### **How do I enable automated scan on my project?**
+### **How do I enable automated scans on my project?**
 
-You can set up a recurring crawl under *Crawl* in the *Recurring* tab. However, unless otherwise configured content is continuously picked up when visitors visit the proxied, translated version of your website.
+You can set up a recurring crawl under *Crawl* in the *Recurring* tab. However, unless otherwise configured, content is continuously picked up when visitors visit the proxied, translated version of your website.
 
 ### **Is it possible to set up automated scanning behind secure login?**
 
-No, scanning can't be automated behind secure login. For such processes you need to [extract cookies](./../troubleshooting/issues/secure_login.html) with you browser's dev. tools and pass them on to the proxy. Some cookies get invalidated over time, and we don't store cookies either.
+No, scanning can't be automated behind secure login. For such processes you need to [extract cookies](./../troubleshooting/issues/secure_login.html) with your browser's dev. tools and pass them on to the proxy. Some cookies get invalidated over time, and we don't store cookies either.
 
 ### **What do the various tags mean next to each page in the page list?**
 
@@ -52,7 +52,7 @@ See the [Glossary](./../glossary/glossary.html) for a detailing of the various t
 
 You can customize which Origin (Source) Snapshot to use on which proxy mode - go into Snapshot, choose custom settings and select Disabled from the dropdown menu. The preview mode will display all new content. It is recommended that you keep TM Freeze turned on while exploring the new content, otherwise everything will be automatically added to the Workbench.
 
-### **Does building a Origin (Source) Snapshot cost any money?**
+### **Does building an Origin (Source) Snapshot cost any money?**
 
 You can use Content Scan with the appropriate options checked to build your Origin (Source) Snapshot. As long as there is no new content to pick up, a Scan costs the same as a Discovery.
 

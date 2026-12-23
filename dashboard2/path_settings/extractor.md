@@ -1,7 +1,7 @@
 # Extractor
 
 ## Overview
-In some cases, the remote server response deviates severly from the industry standards, but still requires translation. In order to handle these, the proxy has to slice up the incoming stream to extract the relevant contents, then restore the original after processing. This is achieved by using regular expressions to designate patterns requiring handling within unprocessable strings.
+In some cases, the remote server response deviates severely from the industry standards, but still requires translation. In order to handle these, the proxy has to slice up the incoming stream to extract the relevant contents, then restore the original after processing. This is achieved by using regular expressions to designate patterns requiring handling within unprocessable strings.
 
 > All regular expressions are _Java Patterns_. See the [official documentation](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) for the finer points.
 
@@ -23,7 +23,7 @@ xxx#It's so beautiful!#It's not so beautiful!#xxx
 
 1. First of all, the content type must be verified to avoid trying to process images and the like:  
 _Content Type Pattern_: `text/.*`
-2. Then the content is validated to see if starts with at least one `x`:  
+2. Then the content is validated to see if it starts with at least one `x`:  
 _Validation Pattern_: `x+`
 3. The content is targeted:  
 _Extractor Pattern_: `\\#(.*?)\\#`

@@ -9,7 +9,7 @@ In all cases, the addition of a language selector will need to be done on the or
 
 ## Proxy Solutions
 
-To spare you the expense and time of developing a custom language selector, we have prepared two default solutions you can use. Each of these require the minimum possible intervention on the original site for deployment. Note, however, that seamless visual integration of the selector requires some fiddling with the CSS rules. The following two types of language selectors are available:
+To spare you the expense and time of developing a custom language selector, we have prepared two default solutions you can use. Each of these requires the minimum possible intervention on the original site for deployment. Note, however, that seamless visual integration of the selector requires some fiddling with the CSS rules. The following two types of language selectors are available:
 
 ### Sidebar
 
@@ -31,7 +31,7 @@ Note: You may also declare custom language names to be displayed by using the dr
 
 *On the original site:*
 
-6. Finally: copy the embed code from the textbox and add it to the end of `<head>` tag on the original site.
+6. Finally: copy the embed code from the textbox and add it to the end of the `<head>` tag on the original site.
 With the tag added to the original site, reloading the site should reveal the language selector.
 
 ### Dropdown
@@ -51,10 +51,10 @@ The Dropdown is the more customizable option. One bit of additional adjustment i
 
 *On the original site:*
 
-1. Locate the position in the markup that you wish to insert the Dropdown
+1. Locate the position in the markup where you wish to insert the Dropdown
 2. Extend the HTML markup with a `span` or `<div>` tag. Furnish it with the previously specified class. In this case, it would look something like this:
-`<div class=”el-dropdown”></div>`
-3. In addition, Add the embed code copied from the Dashboard to the `<head>` tag of your page.
+`<div class="el-dropdown"></div>`
+3. In addition, add the embed code copied from the Dashboard to the `<head>` tag of your page.
 
 **Post-setup:**
 
@@ -64,7 +64,7 @@ The language selector contains a menu button, a container and target language en
 
 ### RYO or Existing Selector
 
-It is possible that site undergoing translation is also running (or was previously running) a different localization solution, in which case a language selector is usually already present. It is relatively straightforward to extend an existing language selector with the proxy-published target languages.
+It is possible that the site undergoing translation is also running (or was previously running) a different localization solution, in which case a language selector is usually already present. It is relatively straightforward to extend an existing language selector with the proxy-published target languages.
 
 Since that language selector is also proxied, it is important to protect the link pointing to the original language site from being remapped in the process.
 
@@ -79,7 +79,7 @@ A brief example of how the original site link can be protected from remapping wi
         <li id="en-US" class="language selected"><a href="//www.example.com" class="__ptNoRemap">English</a></li>
         <ul class="dropdown">
             <li id="de-DE" class="language"><a href="//de.example.com">Deutsch</a></li>
-            <li id="fr-FR" class="language"><a href="//fr.example.com">Francais</a></li>
+            <li id="fr-FR" class="language"><a href="//fr.example.com">Français</a></li>
         </ul>
     </ul>
 </div>
@@ -89,7 +89,7 @@ You may also wish to use the `translate="no"` attribute in places where you want
 
 #### Example
 
-Depending on how involved it is, a language selector may have to react to user input/animate dropdowns/start XHR requests, etc. Its appearance and behaviour depend on the number of languages, publishing method, site layout & design etc, which is beyond the scope of this manual. But to get you started with a suggestion, a commented minimal example in vanilla JS/CSS follows below, which is also available in a slightly modified form as a JSFiddle [here](https://jsfiddle.net/a8Lhwcuj/).
+Depending on how involved it is, a language selector may have to react to user input/animate dropdowns/start XHR requests, etc. Its appearance and behaviour depend on the number of languages, publishing method, site layout & design etc., which is beyond the scope of this manual. But to get you started with a suggestion, a commented minimal example in vanilla JS/CSS follows below, which is also available in a slightly modified form as a JSFiddle [here](https://jsfiddle.net/a8Lhwcuj/).
 
 ``` javascript
 (function () {
@@ -237,19 +237,19 @@ Let's modify the example above to suit the needs of CST:
     <ul>
         <li><a href="/?__ptLanguage=en-GB">English</a></li>
         <li><a href="/?__ptLanguage=de-DE">Deutsch</a></li>
-        <li><a href="/?__ptLanguage=fr-FR">Francais</a></li>
+        <li><a href="/?__ptLanguage=fr-FR">Français</a></li>
     </ul>
 </ul>
 ```
 
-The value of `__ptLanguage` will persist across sessions, the JS file will rely on it until the user changes their mind about their preferred language.
+The value of `__ptLanguage` will persist across sessions; the JS file will rely on it until the user changes their mind about their preferred language.
 
-Visiting `www.example.com/?__ptLanguage=ja-JP` will change target languages into Japanese and store the setting. Visiting `www.example.com` the next time around will result in the site being translated into Japanese automatically.
+Visiting `www.example.com/?__ptLanguage=ja-JP` will change the target language to Japanese and store the setting. Visiting `www.example.com` the next time around will result in the site being translated into Japanese automatically.
 
-The default browser locale can be detected successfully to be a published target language, CST will attempt a locale-specific translation without having had a query parameter provided to it.
+If the default browser locale can be detected successfully to be a published target language, CST will attempt a locale-specific translation without having had a query parameter provided to it.
 
 Although that is about it, it is useful to keep in mind a few things when setting up a language selector to work with CST.
 
-Somewhat different from the proxy method, CST requires that we provide all locale codes explicitly, especially the **original** language. Since CST *stores* the user's selection in the browser's local storage, the query parameter is necessary in order to allow the user return to the original language version.
+Somewhat different from the proxy method, CST requires that we provide all locale codes explicitly, especially the **original** language. Since CST *stores* the user's selection in the browser's local storage, the query parameter is necessary in order to allow the user to return to the original language version.
 
 CST publishing does not require any proxy traffic, but the Workbench In-Context editing screen remains available. This can sometimes result in the Client-Side Translation getting mixed up with the proxy-based translations, so if you are using the proxy modes for your translation work while publishing with Client-Side translation, it is generally a good idea to ignore the language selector in Preview.
