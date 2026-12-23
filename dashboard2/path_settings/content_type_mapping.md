@@ -8,4 +8,4 @@ Override the Content-Type HTTP header for a given path or prefix. Frequently use
 
 ## Parameters
 
-+ _From_ and _To_: the content types definind the mapping.
++ _From_ and _To_: the content types defining the mapping.

@@ -32,7 +32,7 @@ To adjust your content ingestion settings:
 Disables all automatic and manual content capturing. No new content will be ingested, even if users interact with the site.
 
 **Use Cases:**
-- You want to switch off ingestion of any new content, either via automatic, or manual ingestion through authenticated links.
+- You want to switch off ingestion of any new content, either via automatic or manual ingestion through authenticated links.
 - Your site is static or updated infrequently.
 
 **Pros:**
@@ -59,7 +59,7 @@ New content is only captured when pages are accessed using **authenticated previ
 - Ensures only finalized content enters the translation queue
 
 **Cons:**
-- Requires someone to manually visit all new, or modified pages
+- Requires someone to manually visit all new or modified pages
 - Not suitable for fast-changing or dynamic websites
 
 ### Option 3: Automatic Content Ingestion

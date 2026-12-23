@@ -1,8 +1,8 @@
 # HubSpot Forms
 
-The proxy supports translation of HubSpot (or similar) forms via a combination of [project linking](../dashboard2.html#linked-projects) and [JS translation](../cookbook/jstranslation.html).
+The proxy supports translation of HubSpot (or similar) forms via a combination of [project linking](../dashboard2/dashboard2.html#linked-projects) and [JS translation](../cookbook/jstranslation.html).
 
-**Method #1** marshals a combination of advanced proxy features. It is entirely **hands-off** from the site maintainer's perspective, no change on the original server is necessary (which is a rather frequent constraint).
+**Method #1** marshals a combination of advanced proxy features. It is entirely **hands-off** from the site maintainer's perspective; no change on the original server is necessary (which is a rather frequent constraint).
 
 **Method #2** relies on injected JS and HubSpot to provide separate, localized forms for each target language. Compared to **#1**, it is a clean and simple approach.
 
@@ -30,19 +30,19 @@ Don't forget to add every target language of the main project to each project yo
 
 ### Link Projects
 
-Open each project in a separate tab and link each project according to the [section on Project Linking](../dashboard2.html#linked-projects). The result should be a chain of projects leading from `example.com` to `forms.hubspot.com` with `js.hsforms.net` as an intermediary.
+Open each project in a separate tab and link each project according to the [section on Project Linking](../dashboard2/dashboard2.html#linked-projects). The result should be a chain of projects leading from `example.com` to `forms.hubspot.com` with `js.hsforms.net` as an intermediary.
 
 ### Alternative: Search & Replace
 
-The `js.hsforms.net` project is not, strictly speaking, necessary. Its true purpose is merely to expose a slightly modified version of the `/forms/v2.js` script. If its URL is referred to in a way that makes it possible, you can *sidestep* the domain using a combination of [Search & Replace](../pathsettings.html#search-replace-override) and a [page content override](../../dashboard2/pagemodifiers/contentoverride.html). The setup steps for this are as follows (done on the main project):
+The `js.hsforms.net` project is not, strictly speaking, necessary. Its true purpose is merely to expose a slightly modified version of the `/forms/v2.js` script. If its URL is referred to in a way that makes it possible, you can *sidestep* the domain using a combination of [Search & Replace](../dashboard2/path_settings/search_replace.html) and a [page content override](../dashboard2/pagemodifiers/contentoverride.html). The setup steps for this are as follows (done on the main project):
 
 1. **create a path override** for the exact URL where the form is present (the diagram above shows `/contact` as an illustration).
 
-2. **add a Search & Replace rule**: replace `https?://js.hsforms.net` (a regex matching both HTTP and HTTPS versions of the same URL) with the empty string. This turns the reference to `/forms/v2.js` into a relative URL, pointing it toward a page content override that is to be created in a moment).
+2. **add a Search & Replace rule**: replace `https?://js.hsforms.net` (a regex matching both HTTP and HTTPS versions of the same URL) with the empty string. This turns the reference to `/forms/v2.js` into a relative URL, pointing it toward a page content override that is to be created in a moment.
 
 ### Overriding `v2.js`
 
-This resource contains a crucial variable called `urlRoot`, which has to be **remappable** over the proxy. However, it is set via a *computed expression*, which is unsupported by the proxy for reasons discussed in [the section on JS translation](../cookbook/jstranslation.html), so an override and a small change is unavoidable (regardless of the presence/absence of the intermediate project). Follow the steps below to create the override:
+This resource contains a crucial variable called `urlRoot`, which has to be **remappable** over the proxy. However, it is set via a *computed expression*, which is unsupported by the proxy for reasons discussed in [the section on JS translation](../cookbook/jstranslation.html), so an override and a small change are unavoidable (regardless of the presence/absence of the intermediate project). Follow the steps below to create the override:
 
 1. visit `https://js.hsforms.net/forms/v2.js` and **copy & paste** the contents of the JS file.
 
@@ -89,7 +89,7 @@ Set up the HubSpot content endpoint as translatable on the project for `forms.hu
 /embed/v3/form/{numericId}/{formId}
 ```
 
-2. use the JSON path tester tool in Advanced settings to process the response. HubSpot forms come in a response format called JSONP or padded JSON (a function call such as `hs_request_0` with the form data passed to it as argument). It is not necessary to prefix JS paths with `"json"` in this case.
+2. use the JSON path tester tool in Advanced settings to process the response. HubSpot forms come in a response format called JSONP or padded JSON (a function call such as `hs_request_0` with the form data passed to it as an argument). It is not necessary to prefix JS paths with `"json"` in this case.
 
 3. use the x-proxy to test your JS paths, and use Preview for content extraction.
 
@@ -97,11 +97,11 @@ Set up the HubSpot content endpoint as translatable on the project for `forms.hu
 
 All projects need to be published together in all target languages. Note that you don't need to publish on a subdomain of the original server: you are free to proxy the German version of `forms.hubspot.com` through `hs-de.mydomain.com`, for example.
 
-Once setup, translation and publishing is complete, you are free to set an appropriate Cache Header on your page content overrides (either on the PCO itself or [on a prefix-basis](../menu/dashboard/pathsettings.html)) to reduce page request costs.
+Once setup, translation and publishing are complete, you are free to set an appropriate Cache Header on your page content overrides (either on the PCO itself or [on a prefix-basis](../dashboard2/pathsettings.html)) to reduce page request costs.
 
 ## Method #2: HubSpot & Injected JS
 
-You can rely on HubSpot to localize the form property names after [cloning your form for each target language](https://community.hubspot.com/t5/Lists-Lead-Scoring-Workflows/Translation-of-contact-properties-for-different-forms/td-p/8109), and rely on a little JavaScript zo drive the forms on the client-side for each target language. This approach is cleaner than the one described above, as long as you don't mind having a separate form for each target language.
+You can rely on HubSpot to localize the form property names after [cloning your form for each target language](https://knowledge.hubspot.com/forms/create-forms-in-multiple-languages), and rely on a little JavaScript to drive the forms on the client-side for each target language. This approach is cleaner than the one described above, as long as you don't mind having a separate form for each target language.
 
 The proxy sets the `lang` attribute of the `<html>` tag to the appropriate locale code on each target language domain, which you can use for branching. The code below demonstrates one example of how such code could look in practice:
 
@@ -118,6 +118,6 @@ var HSFormId = {
 // https://developers.hubspot.com/docs/methods/forms/advanced_form_options
 hbspt.forms.create({
   portalId: "portalId",
-  formId: HubSpotFormId[lang]
+  formId: HSFormId[lang]
 })
 ```

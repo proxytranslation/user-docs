@@ -27,14 +27,14 @@ resources with their localized version.
 8. Repeat these steps for all images and all target languages that
    need localized versions.
 
-**Please note that you can replace only 1 resource, for 1 target
+**Please note that you can replace only 1 resource for 1 target
 language at one time.**
 
 ## Extraction Issues with `data-image` Attribute
 
 Images might be inside a "data-image" attribute in the source code. In
 such cases you have to set the "data-image" attribute up to be
-translated as a link in the Advanced Settings screen.  The `<img src>`
+translated as a link on the Advanced Settings screen.  The `<img src>`
 attributes are recognized by default as URLs, while data-* attributes
 are not, as they can contain any sort of data, and must be configured
 manually to tailor the behavior to the current project's needs.

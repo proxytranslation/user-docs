@@ -14,7 +14,7 @@ The memories added (created or assigned) to the project will show up in the list
 
 - **Edit**: Brings up the Edit TM dialog where you have the same options you had when creating the memory.
 
-- **Populate**: Allows you to add the content from this projet to the TM.
+- **Populate**: Allows you to add the content from this project to the TM.
 
 - **Remove**: Unassigns the memory from the project. The memory isn't deleted. You can reassign it or assign it to any other project.
 

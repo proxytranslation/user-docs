@@ -143,11 +143,11 @@ http {
 #}
 ```
 
-If you use this server to host websites too, not just as a reverse proxy then it will probably contain considerably more settings. In any case, scroll to the bottom and paste the configuration snippet that we provided. Save and exit.
+If you use this server to host websites too, not just as a reverse proxy, then it will probably contain considerably more settings. In any case, scroll to the bottom and paste the configuration snippet that we provided. Save and exit.
 
 **NOTE:** You can add further target languages by putting their code right below.
 
-The configuration is in place, but nginx doesn't automatically switch them over. This ensures that you don't bring down your entire site by accidentally saving a syntax error. Verify that the file is correct.
+The configuration is in place, but nginx doesn't automatically switch over to it. This ensures that you don't bring down your entire site by accidentally saving a syntax error. Verify that the file is correct.
 
 ```
 # nginx -t
@@ -159,7 +159,7 @@ If no errors are printed, you should verify that your server can access the tran
 # curl -Is https://de-de-redacted.app.proxytranslation.com/ | head -1
 ```
 
-This should print that the status code is `200`. If it doesn't, a likely explanation is that your server is missing Certificate Authority certificates and as a result can't connect to our service via HTTPS. Installing such certificates is beyond the scope of this article, but Tech Republic has a comprehensible tutorial on the topic [here](https://www.techrepublic.com/article/how-to-install-ca-certificates-in-ubuntu-server/).
+This should print that the status code is `200`. If it doesn't, a likely explanation is that your server is missing Certificate Authority certificates and as a result can't connect to our service via HTTPS. Installing such certificates is beyond the scope of this article, but TechRepublic has a comprehensible tutorial on the topic [here](https://www.techrepublic.com/article/how-to-install-ca-certificates-in-ubuntu-server/).
 
 Finally, you can reload the configuration without dropping connections via 
 

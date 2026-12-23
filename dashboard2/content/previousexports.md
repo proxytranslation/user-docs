@@ -8,4 +8,4 @@ If you need multiple files at once (e.g. the XLIFF files for all of the language
 
 Using the Actions column, you can send XLIFF files to XTM, XTRF or Dropbox.
 
-JavaScript exports get special treatment. They are the scripts used for Client-side translation so they have different actions. As these exports aren't meant to be worked on by translators, you cant send them to external systems. The only option you have is to Publish it. After clicking it, you can add the line of JavaScript as described on the [Client-side translation page](../publishwebsite/clientsidetranslation.md).
+JavaScript exports get special treatment. They are the scripts used for Client-side translation so they have different actions. As these exports aren't meant to be worked on by translators, you can't send them to external systems. The only option you have is to Publish them. After clicking it, you can add the line of JavaScript as described on the [Client-side translation page](../publishwebsite/clientsidetranslation.html).

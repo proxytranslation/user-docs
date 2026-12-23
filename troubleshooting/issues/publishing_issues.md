@@ -8,7 +8,7 @@
 
 You experience this problem because Target cache is enabled, and you need to clear the Cache to update content to be served.  The very reason for using a Target cache is to mask unfinished translation and avoid bleed-through. The Target cache shows the last fully translated version of the pages - so if content changes on the original page, it remains hidden on the translated site until a fully translated version is available.
 
-To fix the issue you need to explicitly delete the page from the Cache, so that the updated content could be loaded in upon the very first viewing of the page.
+To fix the issue you need to explicitly delete the page from the Cache, so that the updated content can be loaded in upon the very first viewing of the page.
 
 If you have several languages, it might be more convenient to clear the entire Target cache by clicking the Trash icon.
 

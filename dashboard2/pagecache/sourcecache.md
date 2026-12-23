@@ -1,6 +1,6 @@
 # Origin Snapshots
 
-Origin Snapshots are your first line of defence against bleedthrough: it is a way of storing and reusing content that was received and picked up from the remote server (in other words, the source site). The goal of Origin Snapshots is to create a controlled snapshot of the source content that you can safely use to translate and serve content over the proxy.
+Origin Snapshots are your first line of defence against bleedthrough: they are a way of storing and reusing content that was received and picked up from the remote server (in other words, the source site). The goal of Origin Snapshots is to create a controlled snapshot of the source content that you can safely use to translate and serve content over the proxy.
 
 We understand that Snapshots may sound daunting at first. [Thinking of them as a photo album](snapshot_as_photo_album.html) may help.
 
@@ -12,11 +12,11 @@ You might want to set up an Origin Snapshot for publishing content and another t
   
   **Note:** Origin Snapshots can only be built by Scans. They will never pick up new content unless you expressly run a Content Extraction to update them.
   
-  _See [Case Study #1](casestudies.html#case-study-1-freeze-site-before-translation-begins) for an in-depth coverage of this scenario._
+  _See [Case Study #1](casestudies.html#case-study-1-freeze-site-before-translation-begins) for in-depth coverage of this scenario._
   
-- Multiple Origin Snapshots let you decouple published content from untranslated material – you are free to update any Origin Snapshots you are not currently using for published content over the proxy. This way, you are always serving 100% translated content (using the Snapshot that is highly translated), and you can schedule for translation updates (on all the others you are free to update anytime with a Scan).
+- Multiple Origin Snapshots let you decouple published content from untranslated material – you are free to update any Origin Snapshots you are not currently using for published content over the proxy. This way, you are always serving 100% translated content (using the Snapshot that is highly translated), and you can schedule translation updates (on all the others you are free to update anytime with a Scan).
   
-  _See [Case Study #2](casestudies.html#case-study-2-decoupling-content-update-from-ingestion-and-publishing) for an in-depth coverage of this scenario._
+  _See [Case Study #2](casestudies.html#case-study-2-decoupling-content-update-from-ingestion-and-publishing) for in-depth coverage of this scenario._
 
 ## When to build?
 

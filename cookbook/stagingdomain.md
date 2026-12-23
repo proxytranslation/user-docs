@@ -12,7 +12,7 @@ All requests going through the proxy (regardless of initiator, such as a user se
 
 ## Default and Live Default Staging domains
 
-Click the three-dot action button to reveal four options. *Edit*, *Set/Unset default staging*, *Set/Unset as live*, and *Delete*.
+Click the three-dot action button to reveal four options: *Edit*, *Set/Unset default staging*, *Set/Unset as live*, and *Delete*.
 
 ![Staging Domain Example](/img/staging_domain.png)
 
@@ -36,4 +36,4 @@ The idea is to extract content from the staging domain and begin translation wor
 
 An alternative use of the staging domain feature is when the original site changes domains. As you know, project addresses cannot be changed once a project is created. However, migrating an entire project due to a simple name change might not be a very optimal solution.
 
-In these cases, you can use the Staging Domain option to set up the new address as a staging server on the project. By following up on the name change in the Publishing settings, you can transform both the origin and the published domains to the new address (but note that the project address will remain the same, however).
+In these cases, you can use the Staging Domain option to set up the new address as a staging server on the project. By following up on the name change in the Publishing settings, you can transform both the origin and the published domains to the new address (but note that the project address will remain the same).

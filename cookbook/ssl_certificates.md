@@ -57,7 +57,7 @@ which the provider consumes to produce a cryptographically signed
 certificate.
 
 Using a CSR has several distinct advantages over generating your own
-certificate at the issuer: since the the translation proxy support crew is in
+certificate at the issuer: since the translation proxy support crew is in
 control of the final product, we can tailor the request to generate
 the certificate we need from you; and since the private key remains
 safe with us, you do not need to take special precautions when sending
@@ -97,7 +97,7 @@ from us).
 
 If we provided you with a CSR file, you need to send only the
 certificate. On its own, the certificate is not viable - it requires
-the private key to be useful, thus, it can be sent via email
+the private key to be useful; thus, it can be sent via email
 safely. The private key remains safe with us, and we will use it to
 upload the certificate to Google AppEngine, from where it will be
 available to authenticate the proxied site to the browser, and enable
@@ -107,7 +107,7 @@ If you elected to forgo the CSR and generate your own certificate, we
 will need the associated private key as well (and any passwords used
 to lock the private key). In this case, however, care must be taken to
 prevent the certificate falling into the wrong hands: the certificate
-and its keyfile, or the keyfile and its password must never travel
+and its keyfile, or the keyfile and its password, must never travel
 together - if the email carrying both is intercepted, the malicious
 third party can use it to impersonate your site! Either use two
 separate emails, or even two different channels (email and Skype, for
@@ -116,7 +116,7 @@ Once we receive the files, we will again upload them to AppEngine
 after decrypting the keyfile, at which point it will be available for
 use with the proxied site.
 
-N.B.: When selecting an SSL provider, bear in mind that Google only accepts certificates that are either self-signed or signed by a publicly trusted root Certificate Authority. One important point that needs to be highlighted is that the root CA for CloudFlare's Origin certificate system is *not* publicly trusted. Thus, we are unable to make use of Origin certificates generated via CloudFlare's system - in this case, please contact us for a `CSR` file for use with a provider of your choice.
+N.B.: When selecting an SSL provider, bear in mind that Google only accepts certificates that are either self-signed or signed by a publicly trusted root Certificate Authority. One important point that needs to be highlighted is that the root CA for Cloudflare's Origin certificate system is *not* publicly trusted. Thus, we are unable to make use of Origin certificates generated via Cloudflare's system - in this case, please contact us for a `CSR` file for use with a provider of your choice.
 
 ## SSL Manipulation Commands
 

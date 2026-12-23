@@ -14,26 +14,26 @@ To enable it, you'll need to have your Account key and secret as well as the end
 
 ## Google Translate
 
-I doubt [Google Translate](https://en.wikipedia.org/wiki/Google_Translate) needs much of an introduction. Both the traditional dictionary-based and the new neural translation modes are supported as well as source language detection. You can read more in [Google's Official Documentation](https://cloud.google.com/translate/)
+I doubt [Google Translate](https://en.wikipedia.org/wiki/Google_Translate) needs much of an introduction. Both the traditional dictionary-based and the new neural translation modes are supported as well as source language detection. You can read more in [Google's Official Documentation](https://cloud.google.com/translate/).
 
 To set it up, you must generate an API key in Google Cloud Platform ensuring that the "Accept requests from these server IP addresses" field is empty. Then, you can enter your key and enable Google Translate for your project.
 
 
 ## SYSTRAN Translate
 
-Aside from high-quality translations enabled by its industry-specific translation models [SYSTRAN translate](https://translate.systran.net/translationTools/text) also supports the usual machine translator features such as source language detection.
+Aside from high-quality translations enabled by its industry-specific translation models, [SYSTRAN Translate](https://translate.systran.net/translationTools/text) also supports the usual machine translator features such as source language detection.
 
 It can be enabled by entering your API key. The default endpoint, `https://api-translate.systran.net/`, can also be overridden should you need to do so.
 
 ## Microsoft Translator
 
-Successor of the Bing Translation API, the [Microsoft Translator API](https://www.microsoft.com/en-us/translator//) can be used for manual or automatic pre-translation, source language detection as well as suggestions on the Workbench. 
+Successor of the Bing Translation API, the [Microsoft Translator API](https://www.microsoft.com/en-us/translator/) can be used for manual or automatic pre-translation, source language detection as well as suggestions on the Workbench. 
 
 To enable, simply enter your Subscription key.
 
 ## Dropbox
 
-The Proxy is capable of installing a Dropbox connector in your account, that allows it to export into and import from a specific folder in the account. The proxy root folder needs to be specified once, during account linking, after which the proxy will create new folders within based on the project code as needed.
+The Proxy is capable of installing a Dropbox connector in your account, which allows it to export into and import from a specific folder in the account. The proxy root folder needs to be specified once, during account linking, after which the proxy will create new folders within based on the project code as needed.
 
 During export, the option to submit to Dropbox will place the exported ZIP file into the `export` folder of the given project, allowing you to download and handle the file rapidly. After processing, the contents of this folder can be deleted freely.
 
@@ -55,8 +55,8 @@ XTM has also integrated the proxy preview. Using information in the exported XLI
 
 Similarly to Dropbox and XTM, the proxy can export content to XTRF. The workflow is very similar to XTM.
 
-## MemoQWeb
+## memoQweb
 
-The proxy can also export content to a MemoQWeb instance and retrive the translations. Additionally, when you open an XLIFF file from the proxy in MemoQ, you can see a live preview using the MemoQ plugin.
+The proxy can also export content to a memoQweb instance and retrieve the translations. Additionally, when you open an XLIFF file from the proxy in memoQ, you can see a live preview using the memoQ plugin.
 
-**Nota Bene**: the live-updating preview does **not** mean that translations are streamed to the proxy for inclusion! You will still need to save the XLIFF file and import it (either manually or through MemoQWeb) to return the translations to the project!
+**Nota Bene**: the live-updating preview does **not** mean that translations are streamed to the proxy for inclusion! You will still need to save the XLIFF file and import it (either manually or through memoQweb) to return the translations to the project!

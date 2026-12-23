@@ -6,11 +6,11 @@ The interface is split into 2 main sections: Live JSON/JS/XML Path Config and JS
 
 ## Live JSON/JS/XML Path Config
 
-This section allows you to edit the settings directly. However, in case of the JavaScript translation options, we recommend that you use the JSON Path tester tool instead.
+This section allows you to edit the settings directly. However, in the case of the JavaScript translation options, we recommend that you use the JSON Path tester tool instead.
 
 ### JavaScript translation options
 
-This field contains the capture group definitions used to extract attribute-value pairs from JavaScript files selected for translation/localization. After entering the capture parameters and re-crawling the site, the proxy will display the selected JavaScript files as translatable pages in the pagelist, from where they can be selected for translation in the List View like regular pages, and any values for the selected attributes will be made available as translatable entries, which are treated identical to regular entries.
+This field contains the capture group definitions used to extract attribute-value pairs from JavaScript files selected for translation/localization. After entering the capture parameters and re-crawling the site, the proxy will display the selected JavaScript files as translatable pages in the pagelist, from where they can be selected for translation in the List View like regular pages, and any values for the selected attributes will be made available as translatable entries, which are treated identically to regular entries.
 
 Entering “` html`” (note that the switch is separated by a space!)  after the path specification will result in the proxy applying its HTML parser to the match instead of a plaintext parser, stripping out HTML markup and only offering the actual content for translation (otherwise, should the match contain markup, the translator must take care not to alter it, or risk breaking the translated site).
 
@@ -58,7 +58,7 @@ We'll use the following JavaScript snippet in the remainder of this section. It 
 
 You can copy & paste code into the source code field or if you have the URL you can fetch the entire file via the + button on the bottom right. If the file is minified, you can use the Format code button for better readability. When you click on Analyze code, the file/text will be requested/sent for analysis in the cloud. Once it's finished, you get a highlighted representation of the same code in the Analyzed code tab.
 
-Click on any of the blue + icons to generate a **JS path** for the string in question. They will be added to the Temporary paths field. If you generate paths for all available strings in the example , and add a few processing modes, the list of paths in the upper text field should look like this:
+Click on any of the blue + icons to generate a **JS path** for the string in question. They will be added to the Temporary paths field. If you generate paths for all available strings in the example, and add a few processing modes, the list of paths in the upper text field should look like this:
 
 ```
 "%"."exampleVar"
@@ -77,7 +77,7 @@ Click on any of the blue + icons to generate a **JS path** for the string in que
 
 Some of these paths require adjustment before they'll behave correctly.
 
-Supported strings are highlighted in **red**, and those that are already covered by a listed JS path are be highlighted **green**. Your results should look
+Supported strings are highlighted in **red**, and those that are already covered by a listed JS path are highlighted in **green**. Your results should look like this:
 
 ![Path results](/img/dashboard2/path_tester_results.png)
 
@@ -94,7 +94,7 @@ The simplest possible case would be `"exampleVar"` to mark the value of the top-
 
 ### Globs
 
-Use an asterisk (or Kleene-star) to collapse a single hierarchical level. E.g., the value of`"exampleArray"` is an array of objects. To include every index in the array, you can roll three rules into one:
+Use an asterisk (or Kleene-star) to collapse a single hierarchical level. E.g., the value of `"exampleArray"` is an array of objects. To include every index in the array, you can roll three rules into one:
 
 ```
 "%"."exampleObject"."exampleArray".*."value"
@@ -133,7 +133,7 @@ The screenshot above demonstrates the difference HTML-processing makes. Picking 
 
 `[@process]` is optional. By adding it, you instruct the proxy to apply the translation-invariable regular expressions currently set on the project.
 
-#### Nested Javascript
+#### Nested JavaScript
 
 Although JS paths are mostly specified in a single line, the `javascript` postfix bends this rule. It tells the proxy to apply the rule in the *next line* to the value of the postfixed JSON path. One level of nesting is supported. It is rarely needed, but invaluable when it is called for.
 
@@ -158,8 +158,8 @@ For nested JSON elements, the specific `json` selector is also available. Use th
 
 #### Skip
 
-Use this processing mode to mark child node not to be translated. **Order is important!**
-If you use `*` or `**` to select child nodes to be translated, you can use the `! skip` processing mode to select a child element as non-translatable, but please note, that skip rules must come after the generic `*` rule. Skip is the lowest level mode, but you can increase the priority by adding `!` or `!{number}`. The `!` switch is not only for skip rules, any rule can be appended to increase its priority above other matching rules.
+Use this processing mode to mark child nodes not to be translated. **Order is important!**
+If you use `*` or `**` to select child nodes to be translated, you can use the `! skip` processing mode to select a child element as non-translatable, but please note that skip rules must come after the generic `*` rule. Skip is the lowest level mode, but you can increase the priority by adding `!` or `!{number}`. The `!` switch is not only for skip rules; it can be appended to any rule to increase its priority above other matching rules.
 You can also comment out elements by adding `#` at the start of a line. In this case the parser won't process the given rule at all.
 
 ```
@@ -174,7 +174,7 @@ You can also comment out elements by adding `#` at the start of a line. In this 
 Template literals are similar to strings but they support inline variables. They are surrounded by backtick (`) characters. They are different from regular strings in that they support inline variables and expressions. For example, 
 
 ```
-let publishedText = “Published on “ + date;
+let publishedText = "Published on " + date;
 ```
 
 could be expressed as
@@ -183,7 +183,7 @@ could be expressed as
 let publishedText = `Published on ${date}`;
 ```
 
-Cases like the above (or literals without variables) are now supported. The expression will become a single tag in the Workbench and as an `x` tag (that doesn't have a separate closing tag) in XLIFF exports. 
+Cases like the above (or literals without variables) are now supported. The expression will become a single tag in the Workbench and an `x` tag (that doesn't have a separate closing tag) in XLIFF exports. 
 
 As an example, consider the snippet below:
 

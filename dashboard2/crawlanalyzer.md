@@ -11,7 +11,7 @@ When you click on the filter button, a new window will pop up, where you can nar
 
 ![Crawl log filter](/img/dashboard2/crawl_log_filter.png)
 
-**Processed:** The page was successfully added to the pages list, the crawler was able to process it.
+**Processed:** The page was successfully added to the pages list, and the crawler was able to process it.
 
 **Skipped:** In this case, the Proxy could not process the page, because of its `content-type`, or because of the configuration of the collectible resources in _Crawl wizard_. There are four main reasons behind this status:
 
@@ -20,12 +20,12 @@ When you click on the filter button, a new window will pop up, where you can nar
 - _Not HTML page, resource collection is disabled_: The URL points to a resource (e.g. the content-type is text/javascript or text/css), but the collection of resources is disabled.
 - _Content with type < content-type > is not processed during this crawl_: The content-type header designates an unprocessable type, for example if the header is proprietary (such as "application/example-script"), or it is an unsupported content-type, for example text/plain.
 
-**Failed:** The proxy was not able to process the content, you can see below the list of the reasons behind this status:
+**Failed:** The proxy was not able to process the content; you can see below the list of the reasons behind this status:
 
 - _Path is externalized_: The page is externalized
 - _Request sending failed_: The crawler wasn't able to send a GET request
-- _Content is not an HTML page_: The content is not HTML, the crawler wasn't able process it
-- _Not processable_: The crawler wasn't able process the given content-type
+- _Content is not an HTML page_: The content is not HTML; the crawler wasn't able to process it
+- _Not processable_: The crawler wasn't able to process the given content-type
 - _Too large, size: < size of content >, limit: 1048576_: Files above 1.5 MB are not handled
 - _Parsing error_: Invalid script, or HTML format for example
 - _Proxy request failed_, _Response not processable_, _Response processing was aborted_,  _Skipped because processing failed_: Error during processing. Sometimes it is not quite obvious at first glance why the crawler failed, but in this case we can check our logs for you
@@ -33,7 +33,7 @@ When you click on the filter button, a new window will pop up, where you can nar
 
 ### Response type
 
-You can also filter the log results by content-types, for example, you can select different resource types, like CSS, JS, images etc.
+You can also filter the log results by content-types; for example, you can select different resource types, like CSS, JS, images etc.
 
 
 ### Response code
@@ -53,5 +53,5 @@ With this filter you can narrow down the log list by [HTTP status](https://en.wi
 
 ### Regexp
 
-Inserting here links or other texts, will be treated as strings, but you can specify `java/util/Pattern` regular expressions as well.
+Links or other texts inserted here will be treated as strings, but you can specify `java/util/Pattern` regular expressions as well.
 You can test your regex [here](http://www.regexplanet.com/advanced/java/index.html).

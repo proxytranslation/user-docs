@@ -1,4 +1,4 @@
-There is more than one way of looking at content on the Workbench, and the default, the List View is only one of them. In this section, we go over the various in-context 'Views' you can access from the Workbench and use to edit your translation while making sure that it is behaving exactly as it should in the original context.
+There is more than one way of looking at content on the Workbench, and the default, the List View, is only one of them. In this section, we go over the various in-context 'Views' you can access from the Workbench and use to edit your translation while making sure that it is behaving exactly as it should in the original context.
 
 # Views
 
@@ -8,13 +8,13 @@ There is more than one way of looking at content on the Workbench, and the defau
 
 While not necessarily the most impressive, the List View is certainly one of the most useful views on the Workbench. You can use it to go over each segment being translated and edit, filter and search for any subset.
 
-The List view provides various features to use with each entry. The currently selected Entry will be highlighted in yellow, hovering will causes the Entry under the cursor to highlight in blue. The presentation of Entries is clear and simple. yet there are a variety of features you can use with each. Let's take a detailed look at an entry and see what each part of a line does.
+The List view provides various features to use with each entry. The currently selected Entry will be highlighted in yellow; hovering will cause the Entry under the cursor to highlight in blue. The presentation of Entries is clear and simple, yet there are a variety of features you can use with each. Let's take a detailed look at an entry and see what each part of a line does.
 
 ### Anatomy of an Entry
 
 ![Segment](/img/workbench/segment_list_view.png)
 
-1. **Select Checkbox**: check this box to select the entry or segment in question. You may use the "Bulk Actions" icon to batch process selected entries (i.e. confirm, exclude or approve them)
+1. **Select Checkbox**: check this box to select the entry or segment in question. You may use the "Bulk Actions" icon to batch process selected entries (i.e. confirm, exclude or approve them).
 
 2. **Source Entry**: contains the text that was found within a given block element on the source site. You may set the text direction using the "Align source text" icon in the toolbar. Otherwise, the Source Entry is not editable.
 
@@ -28,7 +28,7 @@ The List view provides various features to use with each entry. The currently se
 
 7. **Chain link**: indicates that the segment is repeated verbatim (102% match) in the current view. Click on the icon to jump to the next repetition.
 
-8. **Confirm Tick** click on the tick to Confirm the segment for the current workflow and send it to the next stage. Confirmed entries remain editable as long as they are unedited by the next workflow role.
+8. **Confirm Tick**: click on the tick to Confirm the segment for the current workflow and send it to the next stage. Confirmed entries remain editable as long as they are unedited by the next workflow role.
 
 9. **Workflow Status Indicator**: Display the current workflow state of the segment. Note that this might differ depending on which user in which workflow role is currently looking at the segment.
 
@@ -76,7 +76,7 @@ Use the "Order by" dropdown to alphabetize the target or source entries or rever
 
 The highlight view is a true in-context editing view that makes the Workbench popular with Translators, and _the_ solution to the problem of adequate context during website localization.
 
-By selecting an Entry in List view and clicking on the Highlight View on the Workbench, you will be shown the text on the original webpage
+By selecting an Entry in List view and clicking on the Highlight View on the Workbench, you will be shown the text on the original webpage.
 
 ![Highlight View](/img/workbench/highlight_view.png)
 

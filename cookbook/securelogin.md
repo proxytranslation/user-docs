@@ -2,7 +2,7 @@
 
 To scan content behind secure login, please follow this procedure:
 
-1. Open the Dashboard 2.0 and navigate to the Pages list
+1. Open the Dashboard 2.0 and navigate to the Pages list.
 
 2. Find the page with the login, right-click on it and select **Preview** (you'll need at least one target language on the project for **Preview** to be selectable!).
 
@@ -29,8 +29,8 @@ To scan content behind secure login, please follow this procedure:
 
 ![Cookie header](/img/cookie_header.jpg) 
 
-9. Pass it to the Proxy: go back to your project and start a new crawl in the Crawl Wizard. Proceed as usual to step #4 (Fine-tune), then paste the contents of the cookie you just copied to the **Session Cookie** tab.<br>
+9. Pass it to the Proxy: go back to your project and start a new crawl in the Crawl Wizard. Proceed as usual to step #4 (Fine-tune), then paste the contents of the cookie you just copied into the **Session Cookie** tab.<br>
 
 ![Passing the cookie to the proxy](/img/pass_cookie.png)
 
-10. configure the rest of the crawl and launch it as usual.
+10. Configure the rest of the crawl and launch it as usual.
